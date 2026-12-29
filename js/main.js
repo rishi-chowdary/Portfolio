@@ -117,35 +117,100 @@
     });
   }
 
-  /* Scroll-spy active underline on homepage sections */
-  var navLinks = Array.prototype.slice.call(
-    document.querySelectorAll('.nav-links a[href^="#"]')
+  /* Accurate scroll-spy across anchored homepage sections including Contact */
+  var spyLinks = Array.prototype.slice.call(
+    document.querySelectorAll('.nav-links a[href^="#"], .header-contact-link[href^="#"]')
   );
-  if (navLinks.length) {
-    function updateActiveSection() {
-      var scrollPos = window.scrollY + 130;
-      var active = null;
-      navLinks.forEach(function (link) {
+  if (spyLinks.length) {
+    var tracked = spyLinks
+      .map(function (link) {
         var id = link.getAttribute("href").slice(1);
-        var section = document.getElementById(id);
-        if (!section) return;
-        if (section.offsetTop <= scrollPos) {
-          active = link;
-        }
-      });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-        active = null;
-      }
-      navLinks.forEach(function (link) {
-        if (link === active) {
-          link.setAttribute("aria-current", "location");
+        var el = document.getElementById(id);
+        return el ? { id: id, link: link, el: el } : null;
+      })
+      .filter(Boolean);
+
+    var forcedTargetId = null;
+    var forcedClearTimer = null;
+
+    function setActiveLink(activeId) {
+      tracked.forEach(function (item) {
+        if (item.id === activeId) {
+          item.link.setAttribute("aria-current", "location");
         } else {
-          link.removeAttribute("aria-current");
+          item.link.removeAttribute("aria-current");
         }
       });
     }
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
-    updateActiveSection();
+
+    function computeActiveId() {
+      if (!tracked.length) return null;
+      if (forcedTargetId) return forcedTargetId;
+
+      var headerHeight = header ? header.getBoundingClientRect().height : 70;
+      var activationY = headerHeight + Math.min(130, Math.round(window.innerHeight * 0.2));
+      var nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+
+      if (nearBottom) {
+        return tracked[tracked.length - 1].id;
+      }
+
+      var activeId = null;
+      for (var i = 0; i < tracked.length; i++) {
+        var rect = tracked[i].el.getBoundingClientRect();
+        if (rect.top <= activationY) {
+          activeId = tracked[i].id;
+        }
+      }
+      return activeId;
+    }
+
+    var rafPending = false;
+    function scheduleSpyUpdate() {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(function () {
+        rafPending = false;
+        setActiveLink(computeActiveId());
+      });
+    }
+
+    tracked.forEach(function (item) {
+      item.link.addEventListener("click", function () {
+        forcedTargetId = item.id;
+        setActiveLink(item.id);
+        clearTimeout(forcedClearTimer);
+        forcedClearTimer = setTimeout(function () {
+          forcedTargetId = null;
+          setActiveLink(computeActiveId());
+        }, 900);
+      });
+    });
+
+    window.addEventListener("scroll", scheduleSpyUpdate, { passive: true });
+    window.addEventListener("resize", scheduleSpyUpdate, { passive: true });
+    window.addEventListener("hashchange", function () {
+      var hashId = window.location.hash ? window.location.hash.slice(1) : "";
+      if (tracked.some(function (t) { return t.id === hashId; })) {
+        forcedTargetId = hashId;
+        setActiveLink(hashId);
+        clearTimeout(forcedClearTimer);
+        forcedClearTimer = setTimeout(function () {
+          forcedTargetId = null;
+          setActiveLink(computeActiveId());
+        }, 700);
+      } else {
+        forcedTargetId = null;
+        scheduleSpyUpdate();
+      }
+    });
+    window.addEventListener("scrollend", function () {
+      forcedTargetId = null;
+      setActiveLink(computeActiveId());
+    });
+    window.addEventListener("load", scheduleSpyUpdate);
+    setActiveLink(computeActiveId());
   }
 
   /* Email copy button with accessible status */
@@ -216,7 +281,7 @@
     });
   }
 
-  /* Subtle reveal for elements strictly below the initial viewport */
+  /* Subtle reveal only for elements strictly below initial viewport */
   var revealNodes = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
   if (revealNodes.length && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(
