@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LostLink — Case Study | Rishi Chowdary</title>
+  <meta name="description" content="A campus lost-and-found platform where students report missing belongings with photos and location coordinates, browse reports and contact finders privately.">
+  <link rel="canonical" href="https://rishi-chowdary-portfolio.vercel.app/projects/lostlink">
+  <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:title" content="LostLink — Case Study | Rishi Chowdary">
+  <meta property="og:description" content="A campus lost-and-found platform where students report missing belongings with photos and location coordinates, browse reports and contact finders privately.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rishi-chowdary-portfolio.vercel.app/projects/lostlink">
+  <meta property="og:image" content="https://rishi-chowdary-portfolio.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rishi Chowdary — Full-Stack Software Engineer">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LostLink — Case Study | Rishi Chowdary">
+  <meta name="twitter:description" content="A campus lost-and-found platform where students report missing belongings with photos and location coordinates, browse reports and contact finders privately.">
+  <meta name="twitter:image" content="https://rishi-chowdary-portfolio.vercel.app/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/case-study.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"LostLink","description":"A campus lost-and-found platform where students report missing belongings with photos and location coordinates, browse reports and contact finders privately.","url":"https://rishi-chowdary-portfolio.vercel.app/projects/lostlink","author":{"@type":"Person","name":"Pusuluri Rishi Chowdary","url":"https://rishi-chowdary-portfolio.vercel.app"},"codeRepository":"https://github.com/rishi-chowdary/Lost-Link"}</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="/" aria-label="Rishi Chowdary — Home">RC<span class="accent-dot">.</span></a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/projects" aria-current="page">Projects</a>
+        <a href="/#client-work">Client Work</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a class="header-contact-link" href="/#contact">Contact</a>
+        <a class="nav-resume-btn" href="/resume">
+          <span>Resume</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+    <div>
+      <div class="mobile-drawer-nav">
+        <a href="/projects">Projects<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/#client-work">Client Work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/#experience">Experience<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/#about">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/#contact">Contact<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/projects">All Projects Archive<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <div class="mobile-drawer-footer">
+      <a class="btn btn-primary" href="/resume">View resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+      <button id="mobile-menu-close" class="btn btn-secondary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> Close menu</button>
+    </div>
+  </div>
+
+  <div id="theme-status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <main id="main-content">
+    
+  <section class="case-hero">
+    <div class="container">
+      <div class="reading-container">
+        <a class="back-link" href="/projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Back to projects
+        </a>
+        <div class="project-meta-row">
+          <span class="category-label">Full-Stack Web Development</span>
+          <span class="year-label">2026</span>
+        </div>
+        <h1 class="case-title">LostLink<span class="accent-dot">.</span></h1>
+        <p class="case-intro">A campus lost-and-found platform where students report missing belongings with photos and location coordinates, browse reports and contact finders privately.</p>
+
+        <div class="action-links" style="margin-top: var(--space-6);">
+          <a class="btn btn-primary" href="https://lost-link-kappa.vercel.app/lostlink/index.html" target="_blank" rel="noopener noreferrer">Live deployment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+          <a class="btn btn-secondary" href="https://github.com/rishi-chowdary/Lost-Link" target="_blank" rel="noopener noreferrer">View source on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+        </div>
+
+        <dl class="case-facts">
+          <div class="case-fact">
+            <dt>Role</dt>
+            <dd>Solo Developer · 2026</dd>
+          </div>
+          <div class="case-fact">
+            <dt>Category</dt>
+            <dd>Full-Stack Web Development</dd>
+          </div>
+          <div class="case-fact">
+            <dt>Year</dt>
+            <dd>2026</dd>
+          </div>
+        </dl>
+      </div>
+
+      
+    <div class="wide-media case-media-stage">
+      <button type="button" class="media-trigger" data-lightbox-src="/assets/projects/lostlink-report-1280.webp" data-lightbox-alt="LostLink lost item reporting form with category selection, detailed description, date, location and optional photo upload." data-lightbox-caption="Live LostLink item reporting form (`postlost.html`) capturing category, location, optional GPS coordinates and photos." aria-label="Enlarge LostLink screenshot: LostLink lost item reporting form with category selection, detailed description, date, location and optional photo upload.">
+    <span class="media-frame">
+      <picture>
+    <source type="image/avif" srcset="/assets/projects/lostlink-report-720.avif 720w, /assets/projects/lostlink-report-1280.avif 1280w" sizes="(max-width: 1120px) 92vw, 1080px">
+    <source type="image/webp" srcset="/assets/projects/lostlink-report-720.webp 720w, /assets/projects/lostlink-report-1280.webp 1280w" sizes="(max-width: 1120px) 92vw, 1080px">
+    <img src="/assets/projects/lostlink-report-1280.webp" width="1280" height="800" alt="LostLink lost item reporting form with category selection, detailed description, date, location and optional photo upload." loading="lazy" decoding="async">
+  </picture>
+      <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="M9 21H3v-6"/><path d="m3 21 7-7"/></svg> Enlarge</span>
+    </span>
+  </button>
+      <p class="case-media-caption">Live LostLink item reporting form (`postlost.html`) capturing category, location, optional GPS coordinates and photos.</p>
+    </div>
+      
+    <div class="wide-media case-gallery-grid">
+      
+        <figure>
+          <button type="button" class="media-trigger" data-lightbox-src="/assets/projects/lostlink-home-1280.webp" data-lightbox-alt="LostLink landing interface highlighting item cards and reporting actions." data-lightbox-caption="LostLink live Vercel entry page and sample item card." aria-label="Enlarge LostLink preview: LostLink landing interface highlighting item cards and reporting actions.">
+    <span class="media-frame">
+      <picture>
+    <source type="image/avif" srcset="/assets/projects/lostlink-home-720.avif 720w, /assets/projects/lostlink-home-1280.avif 1280w" sizes="(max-width: 767px) 92vw, 520px">
+    <source type="image/webp" srcset="/assets/projects/lostlink-home-720.webp 720w, /assets/projects/lostlink-home-1280.webp 1280w" sizes="(max-width: 767px) 92vw, 520px">
+    <img src="/assets/projects/lostlink-home-1280.webp" width="1280" height="800" alt="LostLink landing interface highlighting item cards and reporting actions." loading="lazy" decoding="async">
+  </picture>
+      <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="M9 21H3v-6"/><path d="m3 21 7-7"/></svg> Enlarge</span>
+    </span>
+  </button>
+          <figcaption class="case-media-caption">LostLink live Vercel entry page and sample item card.</figcaption>
+        </figure>
+    </div>
+    </div>
+  </section>
+
+  <article class="case-article">
+    <div class="container">
+      <div class="reading-container">
+        <section class="case-section">
+          <h2>Overview</h2>
+          <p>LostLink helps students report lost or found belongings across campus without relying on scattered group chat messages. Note the two distinct versions: the original backend was built with Java Servlets, JDBC and MySQL packaged for Apache Tomcat 9, while the live static Vercel deployment runs HTML5/JavaScript directly against Supabase.</p>
+        </section>
+
+        <section class="case-section">
+          <h2>Problem &amp; motivation</h2>
+          <p>Short text posts about a missing phone, ID card or backpack rarely contain enough detail to verify ownership, and contacting a stranger across campus often exposes personal phone numbers prematurely.</p>
+        </section>
+
+        <section class="case-section">
+          <h2>My role &amp; responsibilities</h2>
+          <p>I designed the relational schema (`profiles`, `lost_items`, `found_items`, `complaints`, `messages`), implemented authentication and photo uploads, and built the client-side encrypted messaging layer.</p>
+        </section>
+
+        
+        <section class="case-section">
+          <h2>Architecture</h2>
+          <div class="diagram-panel wide-media">
+      <svg class="arch-svg" viewBox="0 0 920 330" role="img" aria-label="LostLink dual architecture comparison: Version 1 Java Servlets, JDBC, MySQL on Tomcat 9 versus Version 2 Static Client with Supabase Auth, Postgres, Storage and AES-GCM-256 client messaging." xmlns="http://www.w3.org/2000/svg">
+        <rect width="920" height="330" rx="12" fill="var(--diagram-surface)"/>
+        <text x="28" y="34" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="12">LostLink · Two Verified Architecture Generations</text>
+
+        <!-- V1 -->
+        <rect x="28" y="56" width="864" height="106" rx="8" fill="var(--diagram-node)" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <text x="48" y="84" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11.5">V1 · Classic Java Backend (Local / Apache Tomcat 9 WAR)</text>
+        <text x="48" y="112" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">Fetch API Frontend → Java Servlets → JDBC Prepared Statements → MySQL Schema</text>
+        <text x="48" y="138" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="13">Session authentication, multipart image upload, GPS coordinates and JSON endpoints.</text>
+
+        <!-- V2 -->
+        <rect x="28" y="186" width="864" height="114" rx="8" fill="var(--diagram-accent-bg)" stroke="var(--accent)" stroke-width="1.4"/>
+        <text x="48" y="214" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5">V2 · Live Vercel Deployment (Static Client + Serverless Supabase)</text>
+        <text x="48" y="242" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">HTML5 / Vanilla JS → Supabase Auth, PostgreSQL &amp; Storage + Realtime Channels</text>
+        <text x="48" y="268" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="13">Web Crypto API (PBKDF2 + AES-GCM-256) encrypts direct messages before writing ciphertext to Postgres.</text>
+      </svg>
+    </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Key functionality</h2>
+          <ul>
+            <li>Structured lost and found item reports capturing category, colour, dimensions, date, location, optional latitude/longitude coordinates and uploaded photographs.</li>
+            <li>Community item feed and filtering across lost and found submissions, plus administrative moderation and complaint handling.</li>
+            <li>Direct in-app messaging backed by Supabase Realtime presence, typing indicators, read receipts and browser-side Web Crypto encryption (`PBKDF2` + `AES-GCM-256`).</li>
+          </ul>
+        </section>
+
+        
+        <section class="case-section">
+          <h2>Technical decisions</h2>
+          <ul>
+            <li>Clearly separated the Tomcat 9 Java Servlets architecture (demonstrating JDBC and relational MySQL engineering) from the serverless Vercel + Supabase edition (allowing zero-cost static hosting without an always-on servlet container).</li>
+            <li>Added client-side `AES-GCM-256` encryption in `lostlink/js/crypto.js` so message payloads stored in Postgres hold ciphertext rather than plaintext.</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Engineering challenges &amp; solutions</h2>
+          <p>Challenge: Early inbox reloads triggered double notifications and slow key derivation during rendering of conversation previews.</p>
+          <p>Solution: Cached derived `CryptoKey` instances per conversation pair in memory, decrypted sidebar previews in parallel and separated historical unread badges from real-time Supabase `INSERT` notifications.</p>
+        </section>
+
+        
+        <section class="case-section">
+          <h2>Implementation detail</h2>
+          <div class="code-panel">
+            <div class="code-panel-head">Client-side Web Crypto Key Derivation (`lostlink/js/crypto.js`)</div>
+            <pre><code>async function _deriveKey(uid1, uid2) {
+  const [a, b] = [uid1, uid2].sort();
+  const cacheKey = `${a}|${b}`;
+  if (_keyCache.has(cacheKey)) return _keyCache.get(cacheKey);
+
+  const raw = await crypto.subtle.importKey(
+    &#39;raw&#39;,
+    new TextEncoder().encode(`LL_MSG_${a}_${b}`),
+    { name: &#39;PBKDF2&#39; },
+    false,
+    [&#39;deriveKey&#39;]
+  );
+  return crypto.subtle.deriveKey(
+    { name: &#39;PBKDF2&#39;, salt: _SALT, iterations: 10_000, hash: &#39;SHA-256&#39; },
+    raw,
+    { name: &#39;AES-GCM&#39;, length: 256 },
+    false,
+    [&#39;encrypt&#39;, &#39;decrypt&#39;]
+  );
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Testing &amp; verification</h2>
+          <p>Verified live static routes on Vercel (`lost-link-kappa.vercel.app/lostlink/index.html` and `postlost.html`, HTTP 200) and relational table schemas in `supabase_schema.sql`.</p>
+        </section>
+
+        
+        <section class="case-section">
+          <h2>Known limitations</h2>
+          <ul>
+            <li>The live Vercel URL hosts the static JavaScript + Supabase version, not the earlier Java Servlet/Tomcat `.war` runtime.</li>
+            <li>Client-side message key derivation uses deterministic user-ID material for convenience rather than asymmetric key exchange.</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>What I learned</h2>
+          <p>Migrating a project across architectures clarifies which guarantees live in the database schema versus the transport layer, and keeping product messaging lightweight lowers friction for campus users.</p>
+        </section>
+
+        <section class="case-section">
+          <h2>Technologies used</h2>
+          <ul class="tech-list"><li class="tech-tag">Java</li><li class="tech-tag">Servlets</li><li class="tech-tag">JDBC</li><li class="tech-tag">MySQL</li><li class="tech-tag">JavaScript</li><li class="tech-tag">Supabase</li></ul>
+        </section>
+
+        <nav class="case-next-nav" aria-label="Next case study">
+          <a class="text-link" href="/projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> All projects</a>
+          <a class="case-next-link" href="/projects/android-remote-lab">
+            <span class="case-next-label">Next case study</span>
+            <span class="case-next-title">Android Remote Lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="copyright-year">2026</span> Pusuluri Rishi Chowdary</p>
+      <div class="footer-links">
+        <a href="https://github.com/rishi-chowdary" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/rishi-chowdary2803/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/resume">Resume</a>
+        <a href="#top">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="image-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-caption" aria-modal="true">
+    <div class="lightbox-toolbar">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <button id="lightbox-close" class="icon-btn" type="button" aria-label="Close enlarged image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+
+  <script defer src="/js/main.js"></script>
+  
+</body>
+</html>

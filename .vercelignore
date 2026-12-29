@@ -1,0 +1,12 @@
+node_modules
+tests
+playwright-report
+test-results
+.git
+.gitignore
+package.json
+package-lock.json
+playwright.config.mjs
+src/optimize-images.mjs
+src/check-html.mjs
+

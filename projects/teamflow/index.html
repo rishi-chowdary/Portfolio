@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TeamFlow — Case Study | Rishi Chowdary</title>
+  <meta name="description" content="A collaborative task management application with shared Kanban boards, OTP email verification, role-based access control and live board synchronization over Server-Sent Events.">
+  <link rel="canonical" href="https://rishi-chowdary-portfolio.vercel.app/projects/teamflow">
+  <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:title" content="TeamFlow — Case Study | Rishi Chowdary">
+  <meta property="og:description" content="A collaborative task management application with shared Kanban boards, OTP email verification, role-based access control and live board synchronization over Server-Sent Events.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rishi-chowdary-portfolio.vercel.app/projects/teamflow">
+  <meta property="og:image" content="https://rishi-chowdary-portfolio.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rishi Chowdary — Full-Stack Software Engineer">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TeamFlow — Case Study | Rishi Chowdary">
+  <meta name="twitter:description" content="A collaborative task management application with shared Kanban boards, OTP email verification, role-based access control and live board synchronization over Server-Sent Events.">
+  <meta name="twitter:image" content="https://rishi-chowdary-portfolio.vercel.app/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/case-study.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"TeamFlow","description":"A collaborative task management application with shared Kanban boards, OTP email verification, role-based access control and live board synchronization over Server-Sent Events.","url":"https://rishi-chowdary-portfolio.vercel.app/projects/teamflow","author":{"@type":"Person","name":"Pusuluri Rishi Chowdary","url":"https://rishi-chowdary-portfolio.vercel.app"},"codeRepository":"https://github.com/rishi-chowdary/TeamFlow"}</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="/" aria-label="Rishi Chowdary — Home">RC<span class="accent-dot">.</span></a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/projects" aria-current="page">Projects</a>
+        <a href="/#client-work">Client Work</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a class="header-contact-link" href="/#contact">Contact</a>
+        <a class="nav-resume-btn" href="/resume">
+          <span>Resume</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+    <div>
+      <div class="mobile-drawer-nav">
+        <a href="/projects">Projects<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/#client-work">Client Work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/#experience">Experience<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/#about">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/#contact">Contact<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/projects">All Projects Archive<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <div class="mobile-drawer-footer">
+      <a class="btn btn-primary" href="/resume">View resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+      <button id="mobile-menu-close" class="btn btn-secondary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> Close menu</button>
+    </div>
+  </div>
+
+  <div id="theme-status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <main id="main-content">
+    
+  <section class="case-hero">
+    <div class="container">
+      <div class="reading-container">
+        <a class="back-link" href="/projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Back to projects
+        </a>
+        <div class="project-meta-row">
+          <span class="category-label">Real-Time Collaboration</span>
+          <span class="year-label">2026</span>
+        </div>
+        <h1 class="case-title">TeamFlow<span class="accent-dot">.</span></h1>
+        <p class="case-intro">A collaborative task management application with shared Kanban boards, OTP email verification, role-based access control and live board synchronization over Server-Sent Events.</p>
+
+        <div class="action-links" style="margin-top: var(--space-6);">
+          
+          <a class="btn btn-secondary" href="https://github.com/rishi-chowdary/TeamFlow" target="_blank" rel="noopener noreferrer">View source on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+        </div>
+
+        <dl class="case-facts">
+          <div class="case-fact">
+            <dt>Role</dt>
+            <dd>Solo Developer · May 2026</dd>
+          </div>
+          <div class="case-fact">
+            <dt>Category</dt>
+            <dd>Real-Time Collaboration</dd>
+          </div>
+          <div class="case-fact">
+            <dt>Year</dt>
+            <dd>2026</dd>
+          </div>
+        </dl>
+      </div>
+
+      
+      
+    </div>
+  </section>
+
+  <article class="case-article">
+    <div class="container">
+      <div class="reading-container">
+        <section class="case-section">
+          <h2>Overview</h2>
+          <p>TeamFlow enables project teams to organize boards, assign tasks and manage Admin vs Member permissions with live updates across open browser sessions.</p>
+        </section>
+
+        <section class="case-section">
+          <h2>Problem &amp; motivation</h2>
+          <p>Teammates viewing the same project board often work off stale state unless task edits, status transitions and assignments propagate automatically.</p>
+        </section>
+
+        <section class="case-section">
+          <h2>My role &amp; responsibilities</h2>
+          <p>I built the full Node.js/Express backend, Mongoose schemas, role-checking middleware, member/admin portals and client-side `EventSource` subscription.</p>
+        </section>
+
+        
+        <section class="case-section">
+          <h2>Architecture</h2>
+          <div class="diagram-panel wide-media">
+      <svg class="arch-svg" viewBox="0 0 920 280" role="img" aria-label="TeamFlow architecture: Vanilla JS Kanban client connects to Express REST routes, MongoDB Atlas models and an SSE stream for live board updates." xmlns="http://www.w3.org/2000/svg">
+        <rect width="920" height="280" rx="12" fill="var(--diagram-surface)"/>
+        <text x="28" y="34" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="12">TeamFlow · REST + Server-Sent Events Architecture</text>
+
+        <rect x="28" y="64" width="256" height="122" rx="8" fill="var(--diagram-node)" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <text x="46" y="92" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5">Browser Client</text>
+        <text x="46" y="120" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">Kanban &amp; Portals</text>
+        <text x="46" y="144" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">EventSource /api/events</text>
+        <text x="46" y="164" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">Member &amp; Admin views</text>
+
+        <rect x="332" y="64" width="256" height="122" rx="8" fill="var(--diagram-accent-bg)" stroke="var(--accent)" stroke-width="1.4"/>
+        <text x="350" y="92" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5">Node.js + Express</text>
+        <text x="350" y="120" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">API &amp; SSE Broadcaster</text>
+        <text x="350" y="144" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">JWT + bcrypt + Gmail OTP</text>
+        <text x="350" y="164" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">Role-based middleware</text>
+
+        <rect x="636" y="64" width="256" height="122" rx="8" fill="var(--diagram-node)" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <text x="654" y="92" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5">Persistence</text>
+        <text x="654" y="120" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">MongoDB / Mongoose</text>
+        <text x="654" y="144" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">Users, Projects &amp; Tasks</text>
+        <text x="654" y="164" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">Per-project role memberships</text>
+
+        <line x1="284" y1="125" x2="329" y2="125" stroke="var(--accent)" stroke-width="1.6"/>
+        <polygon points="324,120 332,125 324,130" fill="var(--accent)"/>
+        <line x1="588" y1="125" x2="633" y2="125" stroke="var(--border-strong)" stroke-width="1.6"/>
+        <polygon points="628,120 636,125 628,130" fill="var(--border-strong)"/>
+      </svg>
+    </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Key functionality</h2>
+          <ul>
+            <li>6-digit OTP email verification via Nodemailer, bcrypt password hashing and 24-hour JWT sessions.</li>
+            <li>Project creation, email member invitations, role-based task assignments and dedicated Admin/Member dashboards.</li>
+            <li>Server-Sent Events endpoint (`/api/events`) broadcasting task creation, updates and deletions to active clients.</li>
+          </ul>
+        </section>
+
+        
+        <section class="case-section">
+          <h2>Technical decisions</h2>
+          <ul>
+            <li>Selected native Server-Sent Events (`text/event-stream`) instead of bidirectional WebSockets because task mutations already arrive over authenticated REST endpoints and clients only need one-way state invalidation.</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Engineering challenges &amp; solutions</h2>
+          <p>Challenge: Handling disconnected browser clients inside the active `sseClients` map without throwing unhandled write errors.</p>
+          <p>Solution: Wrapped stream writes in guarded cleanup handlers and attached `req.on(&#39;close&#39;)` listeners to prune closed client sockets.</p>
+        </section>
+
+        
+
+        <section class="case-section">
+          <h2>Testing &amp; verification</h2>
+          <p>Verified authentication, project membership routes, task CRUD and SSE broadcast events locally against MongoDB Atlas (note: the earlier Railway preview URL now returns 404 and is intentionally omitted).</p>
+        </section>
+
+        
+        <section class="case-section">
+          <h2>Known limitations</h2>
+          <ul>
+            <li>No longer hosted on a live preview URL; runs locally against MongoDB and SMTP credentials.</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>What I learned</h2>
+          <p>Unidirectional Server-Sent Events keep real-time invalidation simple when mutations already pass through standard REST middleware.</p>
+        </section>
+
+        <section class="case-section">
+          <h2>Technologies used</h2>
+          <ul class="tech-list"><li class="tech-tag">Node.js</li><li class="tech-tag">Express.js</li><li class="tech-tag">MongoDB</li><li class="tech-tag">JavaScript</li><li class="tech-tag">Server-Sent Events</li></ul>
+        </section>
+
+        <nav class="case-next-nav" aria-label="Next case study">
+          <a class="text-link" href="/projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> All projects</a>
+          <a class="case-next-link" href="/projects/leaddesk-mini">
+            <span class="case-next-label">Next case study</span>
+            <span class="case-next-title">LeadDesk Mini <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="copyright-year">2026</span> Pusuluri Rishi Chowdary</p>
+      <div class="footer-links">
+        <a href="https://github.com/rishi-chowdary" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/rishi-chowdary2803/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/resume">Resume</a>
+        <a href="#top">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="image-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-caption" aria-modal="true">
+    <div class="lightbox-toolbar">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <button id="lightbox-close" class="icon-btn" type="button" aria-label="Close enlarged image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+
+  <script defer src="/js/main.js"></script>
+  
+</body>
+</html>

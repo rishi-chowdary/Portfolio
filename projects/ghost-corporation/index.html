@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ghost Corporation — Case Study | Rishi Chowdary</title>
+  <meta name="description" content="A Discord management platform that brings moderation, member verification and support tickets into a shared administrative dashboard with live event updates.">
+  <link rel="canonical" href="https://rishi-chowdary-portfolio.vercel.app/projects/ghost-corporation">
+  <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:title" content="Ghost Corporation — Case Study | Rishi Chowdary">
+  <meta property="og:description" content="A Discord management platform that brings moderation, member verification and support tickets into a shared administrative dashboard with live event updates.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rishi-chowdary-portfolio.vercel.app/projects/ghost-corporation">
+  <meta property="og:image" content="https://rishi-chowdary-portfolio.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rishi Chowdary — Full-Stack Software Engineer">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ghost Corporation — Case Study | Rishi Chowdary">
+  <meta name="twitter:description" content="A Discord management platform that brings moderation, member verification and support tickets into a shared administrative dashboard with live event updates.">
+  <meta name="twitter:image" content="https://rishi-chowdary-portfolio.vercel.app/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/case-study.css">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Ghost Corporation","description":"A Discord management platform that brings moderation, member verification and support tickets into a shared administrative dashboard with live event updates.","url":"https://rishi-chowdary-portfolio.vercel.app/projects/ghost-corporation","author":{"@type":"Person","name":"Pusuluri Rishi Chowdary","url":"https://rishi-chowdary-portfolio.vercel.app"},"codeRepository":"https://github.com/rishi-chowdary/Ghost-Corporation"}</script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="/" aria-label="Rishi Chowdary — Home">RC<span class="accent-dot">.</span></a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/projects" aria-current="page">Projects</a>
+        <a href="/#client-work">Client Work</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a class="header-contact-link" href="/#contact">Contact</a>
+        <a class="nav-resume-btn" href="/resume">
+          <span>Resume</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+    <div>
+      <div class="mobile-drawer-nav">
+        <a href="/projects">Projects<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/#client-work">Client Work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/#experience">Experience<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/#about">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/#contact">Contact<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/projects">All Projects Archive<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <div class="mobile-drawer-footer">
+      <a class="btn btn-primary" href="/resume">View resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+      <button id="mobile-menu-close" class="btn btn-secondary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> Close menu</button>
+    </div>
+  </div>
+
+  <div id="theme-status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <main id="main-content">
+    
+  <section class="case-hero">
+    <div class="container">
+      <div class="reading-container">
+        <a class="back-link" href="/projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Back to projects
+        </a>
+        <div class="project-meta-row">
+          <span class="category-label">Backend Engineering &amp; Real-Time Systems</span>
+          <span class="year-label">2026</span>
+        </div>
+        <h1 class="case-title">Ghost Corporation<span class="accent-dot">.</span></h1>
+        <p class="case-intro">A Discord management platform that brings moderation, member verification and support tickets into a shared administrative dashboard with live event updates.</p>
+
+        <div class="action-links" style="margin-top: var(--space-6);">
+          <a class="btn btn-primary" href="https://ghost-corp.vercel.app/" target="_blank" rel="noopener noreferrer">Live deployment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+          <a class="btn btn-secondary" href="https://github.com/rishi-chowdary/Ghost-Corporation" target="_blank" rel="noopener noreferrer">View source on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+        </div>
+
+        <dl class="case-facts">
+          <div class="case-fact">
+            <dt>Role</dt>
+            <dd>Solo Developer · Late 2026</dd>
+          </div>
+          <div class="case-fact">
+            <dt>Category</dt>
+            <dd>Backend Engineering &amp; Real-Time Systems</dd>
+          </div>
+          <div class="case-fact">
+            <dt>Year</dt>
+            <dd>2026</dd>
+          </div>
+        </dl>
+      </div>
+
+      
+    <div class="wide-media case-media-stage">
+      <button type="button" class="media-trigger" data-lightbox-src="/assets/projects/ghost-shield-1280.webp" data-lightbox-alt="Ghost Corporation Ghost Shield administrative sign-in portal deployed on Vercel." data-lightbox-caption="Public administrative authentication gate (`Ghost Shield`) protecting guild controls." aria-label="Enlarge Ghost Corporation screenshot: Ghost Corporation Ghost Shield administrative sign-in portal deployed on Vercel.">
+    <span class="media-frame">
+      <picture>
+    <source type="image/avif" srcset="/assets/projects/ghost-shield-720.avif 720w, /assets/projects/ghost-shield-1280.avif 1280w" sizes="(max-width: 1120px) 92vw, 1080px">
+    <source type="image/webp" srcset="/assets/projects/ghost-shield-720.webp 720w, /assets/projects/ghost-shield-1280.webp 1280w" sizes="(max-width: 1120px) 92vw, 1080px">
+    <img src="/assets/projects/ghost-shield-1280.webp" width="1280" height="800" alt="Ghost Corporation Ghost Shield administrative sign-in portal deployed on Vercel." loading="lazy" decoding="async">
+  </picture>
+      <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="M9 21H3v-6"/><path d="m3 21 7-7"/></svg> Enlarge</span>
+    </span>
+  </button>
+      <p class="case-media-caption">Public administrative authentication gate (`Ghost Shield`) protecting guild controls.</p>
+    </div>
+      
+    </div>
+  </section>
+
+  <article class="case-article">
+    <div class="container">
+      <div class="reading-container">
+        <section class="case-section">
+          <h2>Overview</h2>
+          <p>Ghost Corporation connects community operations inside Discord with a browser-based administrative control plane. Moderators manage anti-nuke shield rules, ticket panels, role verification, welcome/goodbye embeds and server playlists without exposing bot credentials on the client.</p>
+        </section>
+
+        <section class="case-section">
+          <h2>Problem &amp; motivation</h2>
+          <p>Running a Discord bot alongside a web dashboard often leads to duplicated Mongoose schemas, mismatched configuration validation and stale browser views whenever moderators run slash commands directly inside Discord.</p>
+        </section>
+
+        <section class="case-section">
+          <h2>My role &amp; responsibilities</h2>
+          <p>I architected the TypeScript monorepo (`apps/bot`, `apps/api`, `apps/dashboard`, `packages/database`, `packages/shared`), built the Express + Socket.IO API gateway and created the Next.js administrative portal.</p>
+        </section>
+
+        
+        <section class="case-section">
+          <h2>Architecture</h2>
+          <div class="diagram-panel wide-media">
+    <svg class="arch-svg arch-svg-thumb" viewBox="0 0 800 500" role="img" aria-label="Ghost Corporation monorepo architecture: Discord Bot connects to Shared MongoDB and Redis layer, which feeds the Express REST and Socket.IO API gateway and Next.js administrative dashboard." xmlns="http://www.w3.org/2000/svg">
+      <rect width="800" height="500" fill="var(--diagram-surface)"/>
+      <g stroke="var(--border)" stroke-width="1">
+        <line x1="0" y1="64" x2="800" y2="64"/>
+        <line x1="0" y1="444" x2="800" y2="444"/>
+      </g>
+      <text x="32" y="40" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="13" font-weight="500">ghost-corp · npm workspaces monorepo</text>
+      <text x="768" y="40" text-anchor="end" fill="var(--accent)" font-family="var(--font-mono)" font-size="13" font-weight="500">apps/* + packages/*</text>
+
+      <!-- Node 1: Discord Bot -->
+      <rect x="40" y="106" width="210" height="148" rx="10" fill="var(--diagram-node)" stroke="var(--border-strong)" stroke-width="1.5"/>
+      <text x="58" y="136" fill="var(--accent)" font-family="var(--font-mono)" font-size="12" font-weight="500">apps/bot</text>
+      <text x="58" y="164" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="18" font-weight="600">Discord Client</text>
+      <text x="58" y="190" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="13">Moderation &amp; Anti-Nuke</text>
+      <text x="58" y="210" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="13">Ticket Panels &amp; Voice</text>
+      <text x="58" y="236" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11.5">discord.js v14 · @discordjs/voice</text>
+
+      <!-- Node 2: API Gateway -->
+      <rect x="295" y="106" width="210" height="148" rx="10" fill="var(--diagram-accent-bg)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="313" y="136" fill="var(--accent)" font-family="var(--font-mono)" font-size="12" font-weight="500">apps/api</text>
+      <text x="313" y="164" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="18" font-weight="600">REST + Socket.IO</text>
+      <text x="313" y="190" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="13">Live Event Broadcasts</text>
+      <text x="313" y="210" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="13">Helmet · Rate Limiting</text>
+      <text x="313" y="236" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11.5">Express 4 · Socket.IO 4</text>
+
+      <!-- Node 3: Dashboard -->
+      <rect x="550" y="106" width="210" height="148" rx="10" fill="var(--diagram-node)" stroke="var(--border-strong)" stroke-width="1.5"/>
+      <text x="568" y="136" fill="var(--accent)" font-family="var(--font-mono)" font-size="12" font-weight="500">apps/dashboard</text>
+      <text x="568" y="164" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="18" font-weight="600">Admin Console</text>
+      <text x="568" y="190" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="13">Shield &amp; Ticket Config</text>
+      <text x="568" y="210" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="13">Guild Selector &amp; Logs</text>
+      <text x="568" y="236" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11.5">Next.js 14 · TypeScript</text>
+
+      <!-- Horizontal Arrows -->
+      <line x1="250" y1="180" x2="292" y2="180" stroke="var(--border-strong)" stroke-width="1.8"/>
+      <polygon points="287,175 295,180 287,185" fill="var(--border-strong)"/>
+      <line x1="505" y1="180" x2="547" y2="180" stroke="var(--accent)" stroke-width="1.8"/>
+      <polygon points="542,175 550,180 542,185" fill="var(--accent)"/>
+
+      <!-- Vertical connectors to shared package -->
+      <line x1="145" y1="254" x2="145" y2="298" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <line x1="400" y1="254" x2="400" y2="298" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <line x1="655" y1="254" x2="655" y2="298" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+      <!-- Shared Database Layer -->
+      <rect x="40" y="298" width="720" height="114" rx="10" fill="var(--background-secondary)" stroke="var(--border-strong)" stroke-width="1.5"/>
+      <text x="64" y="330" fill="var(--accent)" font-family="var(--font-mono)" font-size="12" font-weight="500">packages/database &amp; packages/shared</text>
+      <text x="64" y="358" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="17" font-weight="600">Shared Mongoose Schemas, Redis Caching &amp; Configuration Sync</text>
+      <text x="64" y="388" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="12">MongoDB (Mongoose 8) · Redis (ioredis) · Guild Settings · Verification · Transcripts</text>
+
+      <text x="32" y="476" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="12">Event-driven moderation and live dashboard state</text>
+    </svg>
+  </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Key functionality</h2>
+          <ul>
+            <li>Discord event listeners and slash commands using `discord.js` v14 and `@discordjs/voice` for moderation, verification buttons, ticket transcripts and server audio queues.</li>
+            <li>Shared Mongoose models and `ioredis` caching packaged in `@ghost-corp/database` so bot and API read/write identical guild schemas.</li>
+            <li>Express REST gateway secured with Helmet headers, CORS policies and `express-rate-limit`, paired with Socket.IO live updates.</li>
+            <li>Protected Next.js 14 dashboard supporting server switching, anti-nuke thresholds, multi-dropdown ticket panels and transcript archiving.</li>
+          </ul>
+        </section>
+
+        
+        <section class="case-section">
+          <h2>Technical decisions</h2>
+          <ul>
+            <li>Extracted database models and Redis connection management into a workspace package (`packages/database`) instead of maintaining separate schema definitions in the bot and API.</li>
+            <li>Separated the long-running Discord gateway + voice worker (`Render` / `PM2`) from the Vercel-hosted Next.js frontend to handle persistent WebSocket and voice stream requirements cleanly.</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Engineering challenges &amp; solutions</h2>
+          <p>Challenge: Changes triggered by slash commands inside Discord left open administrative browser tabs out of sync, while music streaming encountered upstream YouTube throttling on cloud hosts.</p>
+          <p>Solution: Broadcast guild mutations over Socket.IO channels to connected dashboard sessions and added resilient fallback audio source resolution with `ffmpeg-static` raw PCM piping.</p>
+        </section>
+
+        
+
+        <section class="case-section">
+          <h2>Testing &amp; verification</h2>
+          <p>Verified across TypeScript project builds (`tsc -b` across all five workspaces) and live deployment of the `Ghost Shield` frontend at `ghost-corp.vercel.app` (verified HTTP 200).</p>
+        </section>
+
+        
+        <section class="case-section">
+          <h2>Known limitations</h2>
+          <ul>
+            <li>Public visitors see only the `Ghost Shield` authentication portal; guild configuration tabs require valid administrator credentials and a connected Discord server.</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>What I learned</h2>
+          <p>Sharing typed schemas across runtime boundaries inside a monorepo eliminates drift early, while decoupling gateway workers from serverless frontends keeps deployment targets clean.</p>
+        </section>
+
+        <section class="case-section">
+          <h2>Technologies used</h2>
+          <ul class="tech-list"><li class="tech-tag">TypeScript</li><li class="tech-tag">Node.js</li><li class="tech-tag">Express.js</li><li class="tech-tag">Next.js</li><li class="tech-tag">MongoDB</li><li class="tech-tag">Redis</li><li class="tech-tag">Socket.IO</li></ul>
+        </section>
+
+        <nav class="case-next-nav" aria-label="Next case study">
+          <a class="text-link" href="/projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> All projects</a>
+          <a class="case-next-link" href="/projects/lostlink">
+            <span class="case-next-label">Next case study</span>
+            <span class="case-next-title">LostLink <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="copyright-year">2026</span> Pusuluri Rishi Chowdary</p>
+      <div class="footer-links">
+        <a href="https://github.com/rishi-chowdary" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/rishi-chowdary2803/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/resume">Resume</a>
+        <a href="#top">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="image-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-caption" aria-modal="true">
+    <div class="lightbox-toolbar">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <button id="lightbox-close" class="icon-btn" type="button" aria-label="Close enlarged image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+
+  <script defer src="/js/main.js"></script>
+  
+</body>
+</html>
