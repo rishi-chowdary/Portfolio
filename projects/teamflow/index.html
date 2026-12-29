@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>TeamFlow — Case Study | Rishi Chowdary</title>
-  <meta name="description" content="A collaborative task management application with shared Kanban boards, OTP email verification, role-based access control and live board synchronization over Server-Sent Events.">
+  <meta name="description" content="A collaborative task management application with shared Kanban boards, OTP email verification, role-based permissions and live updates via Server-Sent Events.">
   <link rel="canonical" href="https://rishi-chowdary-portfolio.vercel.app/projects/teamflow">
   <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
 
   <meta property="og:title" content="TeamFlow — Case Study | Rishi Chowdary">
-  <meta property="og:description" content="A collaborative task management application with shared Kanban boards, OTP email verification, role-based access control and live board synchronization over Server-Sent Events.">
+  <meta property="og:description" content="A collaborative task management application with shared Kanban boards, OTP email verification, role-based permissions and live updates via Server-Sent Events.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rishi-chowdary-portfolio.vercel.app/projects/teamflow">
   <meta property="og:image" content="https://rishi-chowdary-portfolio.vercel.app/og-image.png">
@@ -20,28 +20,25 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TeamFlow — Case Study | Rishi Chowdary">
-  <meta name="twitter:description" content="A collaborative task management application with shared Kanban boards, OTP email verification, role-based access control and live board synchronization over Server-Sent Events.">
+  <meta name="twitter:description" content="A collaborative task management application with shared Kanban boards, OTP email verification, role-based permissions and live updates via Server-Sent Events.">
   <meta name="twitter:image" content="https://rishi-chowdary-portfolio.vercel.app/og-image.png">
 
   <link rel="icon" type="image/svg+xml" href="/icon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
 
-  <script src="/js/theme-init.js"></script>
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/base.css">
-  <link rel="stylesheet" href="/styles/layout.css">
-  <link rel="stylesheet" href="/styles/components.css">
-  <link rel="stylesheet" href="/styles/case-study.css">
+  <script>(function(){var t="light";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s;else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js-enabled");})();</script>
+  <link rel="stylesheet" href="/styles/bundle.css">
+  <link rel="stylesheet" href="/styles/case-study.min.css">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"TeamFlow","description":"A collaborative task management application with shared Kanban boards, OTP email verification, role-based access control and live board synchronization over Server-Sent Events.","url":"https://rishi-chowdary-portfolio.vercel.app/projects/teamflow","author":{"@type":"Person","name":"Pusuluri Rishi Chowdary","url":"https://rishi-chowdary-portfolio.vercel.app"},"codeRepository":"https://github.com/rishi-chowdary/TeamFlow"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"TeamFlow","description":"A collaborative task management application with shared Kanban boards, OTP email verification, role-based permissions and live updates via Server-Sent Events.","url":"https://rishi-chowdary-portfolio.vercel.app/projects/teamflow","author":{"@type":"Person","name":"Pusuluri Rishi Chowdary","url":"https://rishi-chowdary-portfolio.vercel.app"},"codeRepository":"https://github.com/rishi-chowdary/TeamFlow"}</script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-mark" href="/" aria-label="Rishi Chowdary — Home">RC<span class="accent-dot">.</span></a>
+      <a class="brand-mark" href="/" aria-label="RC. Rishi Chowdary home">RC<span class="accent-dot">.</span></a>
 
       <nav class="nav-links" aria-label="Primary">
         <a href="/projects" aria-current="page">Projects</a>
@@ -80,6 +77,7 @@
     </div>
     <div class="mobile-drawer-footer">
       <a class="btn btn-primary" href="/resume">View resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+      <a class="btn btn-secondary" href="/assets/resume/Rishi-Chowdary-Resume.pdf" download="Rishi-Chowdary-Resume.pdf">Download resume PDF</a>
       <button id="mobile-menu-close" class="btn btn-secondary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> Close menu</button>
     </div>
   </div>
@@ -98,10 +96,10 @@
           <span class="category-label">Real-Time Collaboration</span>
           <span class="year-label">2026</span>
         </div>
-        <h1 class="case-title">TeamFlow<span class="accent-dot">.</span></h1>
-        <p class="case-intro">A collaborative task management application with shared Kanban boards, OTP email verification, role-based access control and live board synchronization over Server-Sent Events.</p>
+        <h1 class="case-title">TeamFlow</h1>
+        <p class="case-intro">A collaborative task management application with shared Kanban boards, OTP email verification, role-based permissions and live updates via Server-Sent Events.</p>
 
-        <div class="action-links" style="margin-top: var(--space-6);">
+        <div class="action-links" style="margin-top: var(--space-5);">
           
           <a class="btn btn-secondary" href="https://github.com/rishi-chowdary/TeamFlow" target="_blank" rel="noopener noreferrer">View source on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
         </div>
@@ -132,59 +130,59 @@
       <div class="reading-container">
         <section class="case-section">
           <h2>Overview</h2>
-          <p>TeamFlow enables project teams to organize boards, assign tasks and manage Admin vs Member permissions with live updates across open browser sessions.</p>
+          <p>TeamFlow helps small teams organize projects, assign tasks across Kanban columns and control Admin versus Member permissions with live board synchronization.</p>
         </section>
 
         <section class="case-section">
-          <h2>Problem &amp; motivation</h2>
-          <p>Teammates viewing the same project board often work off stale state unless task edits, status transitions and assignments propagate automatically.</p>
+          <h2>Problem</h2>
+          <p>Two teammates updating tasks on separate tabs quickly end up looking at stale board columns unless task changes propagate automatically.</p>
         </section>
 
         <section class="case-section">
-          <h2>My role &amp; responsibilities</h2>
-          <p>I built the full Node.js/Express backend, Mongoose schemas, role-checking middleware, member/admin portals and client-side `EventSource` subscription.</p>
+          <h2>My contribution</h2>
+          <p>I built the Express REST API, MongoDB models, JWT/bcrypt authentication with Gmail OTP verification and the SSE broadcast loop.</p>
         </section>
 
         
         <section class="case-section">
           <h2>Architecture</h2>
           <div class="diagram-panel wide-media">
-      <svg class="arch-svg" viewBox="0 0 920 280" role="img" aria-label="TeamFlow architecture: Vanilla JS Kanban client connects to Express REST routes, MongoDB Atlas models and an SSE stream for live board updates." xmlns="http://www.w3.org/2000/svg">
-        <rect width="920" height="280" rx="12" fill="var(--diagram-surface)"/>
+      <svg class="arch-svg" viewBox="0 0 920 270" role="img" aria-label="TeamFlow architecture: Kanban client connects to Express REST routes, MongoDB Atlas models and a Server-Sent Events stream." xmlns="http://www.w3.org/2000/svg">
+        <rect width="920" height="270" rx="12" fill="var(--diagram-surface)"/>
         <text x="28" y="34" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="12">TeamFlow · REST + Server-Sent Events Architecture</text>
 
-        <rect x="28" y="64" width="256" height="122" rx="8" fill="var(--diagram-node)" stroke="var(--border-strong)" stroke-width="1.4"/>
-        <text x="46" y="92" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5">Browser Client</text>
-        <text x="46" y="120" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">Kanban &amp; Portals</text>
-        <text x="46" y="144" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">EventSource /api/events</text>
-        <text x="46" y="164" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">Member &amp; Admin views</text>
+        <rect x="28" y="60" width="256" height="122" rx="8" fill="var(--diagram-node)" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <text x="46" y="88" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5">Browser Client</text>
+        <text x="46" y="116" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">Kanban &amp; Portals</text>
+        <text x="46" y="140" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">EventSource /api/events</text>
+        <text x="46" y="160" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">Member &amp; Admin views</text>
 
-        <rect x="332" y="64" width="256" height="122" rx="8" fill="var(--diagram-accent-bg)" stroke="var(--accent)" stroke-width="1.4"/>
-        <text x="350" y="92" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5">Node.js + Express</text>
-        <text x="350" y="120" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">API &amp; SSE Broadcaster</text>
-        <text x="350" y="144" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">JWT + bcrypt + Gmail OTP</text>
-        <text x="350" y="164" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">Role-based middleware</text>
+        <rect x="332" y="60" width="256" height="122" rx="8" fill="var(--diagram-accent-bg)" stroke="var(--accent)" stroke-width="1.4"/>
+        <text x="350" y="88" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5">Node.js + Express</text>
+        <text x="350" y="116" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">API &amp; SSE Broadcaster</text>
+        <text x="350" y="140" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">JWT + bcrypt + Gmail OTP</text>
+        <text x="350" y="160" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">Role-based middleware</text>
 
-        <rect x="636" y="64" width="256" height="122" rx="8" fill="var(--diagram-node)" stroke="var(--border-strong)" stroke-width="1.4"/>
-        <text x="654" y="92" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5">Persistence</text>
-        <text x="654" y="120" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">MongoDB / Mongoose</text>
-        <text x="654" y="144" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">Users, Projects &amp; Tasks</text>
-        <text x="654" y="164" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">Per-project role memberships</text>
+        <rect x="636" y="60" width="256" height="122" rx="8" fill="var(--diagram-node)" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <text x="654" y="88" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5">Persistence</text>
+        <text x="654" y="116" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">MongoDB / Mongoose</text>
+        <text x="654" y="140" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">Users, Projects &amp; Tasks</text>
+        <text x="654" y="160" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="12.5">Project role memberships</text>
 
-        <line x1="284" y1="125" x2="329" y2="125" stroke="var(--accent)" stroke-width="1.6"/>
-        <polygon points="324,120 332,125 324,130" fill="var(--accent)"/>
-        <line x1="588" y1="125" x2="633" y2="125" stroke="var(--border-strong)" stroke-width="1.6"/>
-        <polygon points="628,120 636,125 628,130" fill="var(--border-strong)"/>
+        <line x1="284" y1="121" x2="329" y2="121" stroke="var(--accent)" stroke-width="1.6"/>
+        <polygon points="324,116 332,121 324,126" fill="var(--accent)"/>
+        <line x1="588" y1="121" x2="633" y2="121" stroke="var(--border-strong)" stroke-width="1.6"/>
+        <polygon points="628,116 636,121 628,126" fill="var(--border-strong)"/>
       </svg>
     </div>
         </section>
 
         <section class="case-section">
-          <h2>Key functionality</h2>
+          <h2>How it works</h2>
           <ul>
-            <li>6-digit OTP email verification via Nodemailer, bcrypt password hashing and 24-hour JWT sessions.</li>
-            <li>Project creation, email member invitations, role-based task assignments and dedicated Admin/Member dashboards.</li>
-            <li>Server-Sent Events endpoint (`/api/events`) broadcasting task creation, updates and deletions to active clients.</li>
+            <li>6-digit OTP email signup verification via Nodemailer, bcrypt password hashing and 24-hour JWT sessions.</li>
+            <li>Project creation, member invitations, task assignments and separate Admin and Member dashboard views.</li>
+            <li>Server-Sent Events stream (<code>/api/events</code>) pushing task creation, edits and deletions to connected browsers.</li>
           </ul>
         </section>
 
@@ -192,39 +190,39 @@
         <section class="case-section">
           <h2>Technical decisions</h2>
           <ul>
-            <li>Selected native Server-Sent Events (`text/event-stream`) instead of bidirectional WebSockets because task mutations already arrive over authenticated REST endpoints and clients only need one-way state invalidation.</li>
+            <li>Used native Server-Sent Events (<code>EventSource</code>) instead of WebSockets because mutations already go through standard Express REST routes and browsers only need one-way change events.</li>
           </ul>
         </section>
 
         <section class="case-section">
-          <h2>Engineering challenges &amp; solutions</h2>
-          <p>Challenge: Handling disconnected browser clients inside the active `sseClients` map without throwing unhandled write errors.</p>
-          <p>Solution: Wrapped stream writes in guarded cleanup handlers and attached `req.on(&#39;close&#39;)` listeners to prune closed client sockets.</p>
+          <h2>Challenges &amp; solutions</h2>
+          <p>Closing or refreshing browser tabs left stale response streams inside the active client map.</p>
+          <p>Attached <code>req.on(&#39;close&#39;)</code> cleanup handlers and guarded writes so disconnected sockets are removed safely.</p>
         </section>
 
         
 
         <section class="case-section">
-          <h2>Testing &amp; verification</h2>
-          <p>Verified authentication, project membership routes, task CRUD and SSE broadcast events locally against MongoDB Atlas (note: the earlier Railway preview URL now returns 404 and is intentionally omitted).</p>
+          <h2>Testing</h2>
+          <p>Tested authentication, role middleware, task CRUD routes and live SSE refreshes locally against MongoDB.</p>
         </section>
 
         
         <section class="case-section">
           <h2>Known limitations</h2>
           <ul>
-            <li>No longer hosted on a live preview URL; runs locally against MongoDB and SMTP credentials.</li>
+            <li>Runs locally with MongoDB and SMTP configuration; no active cloud preview is currently hosted.</li>
           </ul>
         </section>
 
         <section class="case-section">
           <h2>What I learned</h2>
-          <p>Unidirectional Server-Sent Events keep real-time invalidation simple when mutations already pass through standard REST middleware.</p>
+          <p>Unidirectional Server-Sent Events keep real-time UI synchronization simple when all writes already flow through REST endpoints.</p>
         </section>
 
         <section class="case-section">
           <h2>Technologies used</h2>
-          <ul class="tech-list"><li class="tech-tag">Node.js</li><li class="tech-tag">Express.js</li><li class="tech-tag">MongoDB</li><li class="tech-tag">JavaScript</li><li class="tech-tag">Server-Sent Events</li></ul>
+          <ul class="tech-list"><li class="tech-tag">Node.js</li><li class="tech-tag">Express.js</li><li class="tech-tag">MongoDB</li><li class="tech-tag">Server-Sent Events</li></ul>
         </section>
 
         <nav class="case-next-nav" aria-label="Next case study">

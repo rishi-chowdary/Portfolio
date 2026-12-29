@@ -17,6 +17,15 @@ const BANNED_PHRASES = [
   "powered by chatgpt",
   "lorem ipsum",
   "coming soon",
+  "verified http 200",
+  "verified live static routes",
+  "verified across typescript project builds",
+  "web resume view built from",
+  "verified successful deployment",
+  "verified from repository evidence",
+  "repository inspection confirms",
+  "automatically generated",
+  "based on verified implementation",
 ];
 
 function collectHtmlFiles(dir, results = []) {
@@ -63,9 +72,29 @@ for (const file of files) {
     failures++;
   }
 
+  // Check duplicate IDs
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const seenIds = new Set();
+  for (const id of ids) {
+    if (seenIds.has(id)) {
+      console.error(`[FAIL] ${rel}: duplicate id="${id}"`);
+      failures++;
+    }
+    seenIds.add(id);
+  }
+
+  // Strip <script> and <pre><code> blocks before checking for literal Markdown backticks
+  const visibleHtml = html
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<pre[\s\S]*?<\/pre>/gi, "");
+  if (visibleHtml.includes("`")) {
+    console.error(`[FAIL] ${rel}: literal backtick character found in visible HTML`);
+    failures++;
+  }
+
   for (const phrase of BANNED_PHRASES) {
     if (lower.includes(phrase)) {
-      console.error(`[FAIL] ${rel}: banned cliché phrase "${phrase}"`);
+      console.error(`[FAIL] ${rel}: banned or automated phrase "${phrase}"`);
       failures++;
     }
   }
@@ -87,4 +116,3 @@ if (failures > 0) {
   process.exit(1);
 }
 console.log(`Static HTML validation passed across ${files.length} pages.`);
-

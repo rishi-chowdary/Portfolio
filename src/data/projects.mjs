@@ -6,22 +6,24 @@ export const featuredEngineering = [
     primaryFeature: true,
     year: "2026",
     title: "KanoonSaathi",
-    category: "Artificial Intelligence & Natural Language Processing",
+    category: "AI & Natural Language Processing",
     filterTags: ["ai", "backend"],
-    stack: ["Python", "Flask", "NLP", "RAG", "BM25", "Sentence Embeddings", "Local AI"],
+    stack: ["Python", "Flask", "NLP", "BM25", "Sentence Embeddings", "RAG"],
     homeSummary:
-      "An offline legal document assistant that helps readers identify potentially risky clauses, understand complex contract language and find relevant Indian statutory provisions while keeping documents on their own device.",
+      "An offline assistant that helps readers understand legal documents, identify potentially risky clauses and find relevant Indian statutory provisions without uploading their documents.",
     contribution:
-      "I led system architecture and NLP development in a four-member team, working on clause extraction, hybrid BM25 + semantic retrieval and source-backed answers.",
+      "I led architecture and NLP development in a four-member team, working on clause extraction and hybrid information retrieval.",
     repoUrl: "https://github.com/rishi-chowdary/KanoonSaathi",
     liveUrl: null,
     media: {
-      base: "/assets/projects/kanoonsaathi-clauses",
-      widths: [720, 1280],
-      width: 1280,
-      height: 800,
-      alt: "KanoonSaathi extracted clause analysis view showing a Master Services Agreement, Uncapped Indemnification high-risk flag, source match badge and plain-English explanation.",
-      caption: "Sanitized sample contract (`one_sided_agreement.pdf`) showing clause extraction, risk severity and Simple English mode.",
+      base: "/assets/projects/kanoonsaathi-focus",
+      widths: [480, 720, 1120],
+      width: 1120,
+      height: 700,
+      lightboxFullSrc: "/assets/projects/kanoonsaathi-clauses-1280.webp",
+      alt: "KanoonSaathi clause analysis showing one_sided_agreement.pdf, Section 3 Uncapped Indemnification flagged High risk, and the Simple English rewrite.",
+      caption:
+        "Sample contract analysis (one_sided_agreement.pdf) displaying extracted clauses, risk flags and plain-language simplification.",
     },
     gallery: [
       {
@@ -29,44 +31,44 @@ export const featuredEngineering = [
         widths: [720, 1280],
         width: 1280,
         height: 800,
-        alt: "KanoonSaathi Simplification Studio displaying Indian BNS 2023, IPC 1860 and Constitution of India lookup alongside plain-language clause rewriting.",
-        caption: "Standalone Simplification Studio with offline BNS 2023, IPC 1860 and Constitutional provision lookup.",
+        alt: "KanoonSaathi Simplification Studio with BNS 2023, IPC 1860 and Constitution of India lookup alongside plain-English rewriting.",
+        caption: "Simplification Studio with offline Indian BNS, IPC and Constitutional provision lookup.",
       },
       {
         base: "/assets/projects/kanoonsaathi-summary",
         widths: [720, 1280],
         width: 1280,
         height: 800,
-        alt: "KanoonSaathi executive summary view for a sample residential lease agreement showing SHA-256 digest and verified source quote percentage.",
-        caption: "Executive summary and SHA-256 document digest for a sample residential rental agreement.",
+        alt: "KanoonSaathi executive summary view for a sample residential lease agreement showing SHA-256 digest and source quote matching.",
+        caption: "Executive summary and SHA-256 document digest on a sample residential lease.",
       },
     ],
     caseStudy: {
-      teamAndTimeline: "Team of 4 (Lead Architect & NLP) · Nov 2026",
+      teamAndTimeline: "4-member team (Lead Architect & NLP) · Nov 2026",
       overview:
-        "KanoonSaathi is a local-first Python and Flask web application built for Indian contracts and statutory texts—including Bharatiya Nyaya Sanhita (BNS 2023), Indian Penal Code (IPC 1860) cross-references and Constitutional articles. Documents are processed completely on-device without transmitting contract text to external AI APIs.",
+        "KanoonSaathi is a local Python and Flask application built for Indian contracts and statutory texts, including Bharatiya Nyaya Sanhita (BNS 2023), Indian Penal Code (IPC 1860) cross-references and Constitutional articles. Documents stay on the user's own machine without calling external AI APIs.",
       problem:
-        "Contracts and statutory texts often bury unilateral indemnities, termination penalties and renewal traps inside dense legal prose. Sending private employment contracts, leases or NDAs to external cloud LLM APIs introduces confidentiality risks, while generative models can fabricate quotes or miss exact Indian statutory section mappings.",
+        "Rental leases, employment agreements and service contracts often hide one-sided indemnities or termination penalties inside dense legal prose. Uploading confidential agreements to hosted LLM APIs exposes private financial terms, while generative answers can paraphrase or invent clauses that do not exist in the file.",
       role:
-        "Working in a four-member engineering team (Pusuluri Rishi Chowdary, Pooja Kumari, Piyush Saxena and Arvind Bansal), I led the system architecture and core NLP development—designing the modular Flask blueprints, 10-table MySQL schema, character-offset clause segmentation, hybrid BM25 + SBERT retrieval and extractive Q&A with explicit refusal thresholds.",
+        "In a four-member team (with Pooja Kumari, Piyush Saxena and Arvind Bansal), I designed the Flask application architecture, the 10-table MySQL schema and the core NLP pipeline—from PDF extraction and offset-tracked clause segmentation to hybrid retrieval and document Q&A.",
       functionality: [
-        "PDF, DOCX and plain-text ingestion using PyMuPDF, python-docx and automatic Tesseract OCR fallback on low-text scanned pages.",
-        "Heading-aware and legal-abbreviation-aware clause segmentation preserving exact character offsets (`full_text[start:end]`).",
-        "Ensemble classification across 22 contract and Indian statutory categories combining LEDGAR DistilBERT, SBERT prototypes and YAML keyword rules.",
-        "Three deterministic simplification modes (Simple English, Detailed, Professional) backed by a 200+ term legal glossary and preservation checks.",
-        "Contract risk flagging, missing-provision checklists, hybrid document Q&A and 10-section ReportLab PDF reports.",
+        "Extracts PDF, DOCX and plain text page by page using PyMuPDF and python-docx, falling back to Tesseract OCR on scanned pages.",
+        "Splits clauses along headings and Indian legal abbreviations while keeping exact character offsets (`full_text[start:end]`).",
+        "Classifies clauses across 22 contract and statutory categories using LEDGAR DistilBERT, SBERT prototypes and YAML keyword rules.",
+        "Rewrites clauses in three modes (Simple English, Detailed, Professional) backed by a 200+ term legal glossary and checks that numbers and negations remain intact.",
+        "Flags potential risk patterns, highlights omitted contract provisions and exports 10-section PDF reports via ReportLab.",
       ],
       technicalDecisions: [
-        "Chose fully local in-process inference (all-MiniLM-L6-v2, deepset/minilm-uncased-squad2, spaCy en_core_web_md, LEDGAR DistilBERT) instead of hosted LLM APIs so zero document bytes leave the machine.",
-        "Used rule-based glossary rewriting and sentence splitting for simplification instead of a generative LLM, trading conversational fluency for reliable preservation of numbers, rupee amounts, dates and negations.",
-        "Required every extracted clause and risk quote to validate as an exact substring slice of the extracted text, preventing paraphrased or fabricated quotes.",
+        "Ran compact models locally (`all-MiniLM-L6-v2`, `deepset/minilm-uncased-squad2`, `en_core_web_md`, LEDGAR DistilBERT) so zero document bytes ever leave the device.",
+        "Built deterministic rule-based clause rewriting instead of using a generative LLM so rupee figures, notice periods and negations are never altered silently.",
+        "Validated every extracted clause and evidence quote as an exact substring slice of the extracted text.",
       ],
       challengesAndSolutions: [
-        "Challenge: Everyday user questions share few tokens with statutory wording, while section numbers such as `Section 498A` or `Article 21A` fail under pure semantic embeddings.",
-        "Solution: Combined dense cosine similarity from Sentence-BERT (`all-MiniLM-L6-v2`) with sparse BM25 token scoring via Reciprocal Rank Fusion (`rrf_k = 60`), followed by an extractive SQuAD 2.0 span scorer that returns `'The document does not appear to address this.'` when below threshold.",
+        "Everyday questions rarely share exact vocabulary with legal boilerplate, while Indian section citations such as `Section 498A` or `Article 21A` require exact keyword matching that embeddings alone can miss.",
+        "I combined dense SBERT cosine similarity with sparse BM25 scores through Reciprocal Rank Fusion (`rrf_k = 60`), then passed top chunks to an extractive SQuAD 2.0 span model that refuses unanswerable questions instead of guessing.",
       ],
       codeSnippet: {
-        title: "Hybrid Retrieval with Reciprocal Rank Fusion (`app/nlp/retrieval.py`)",
+        title: "Hybrid Retrieval with Reciprocal Rank Fusion (app/nlp/retrieval.py)",
         language: "python",
         code: `dense_similarities = np.dot(chunk_embs, q_emb)
 dense_indices = np.argsort(-dense_similarities)
@@ -82,14 +84,14 @@ for chunk in chunks:
     rrf_score = (1.0 / (rrf_k + d_rank)) + (1.0 / (rrf_k + s_rank))`,
       },
       testing:
-        "Verified with 114 automated unit, integration and security tests in pytest, an offline evaluation suite (`evaluation/RESULTS.md`) across annotated gold sample contracts (`100%` clause recall and `100%` source offset match, `9/10` answerable Q&A accuracy, `5/5` unanswerable refusals, `0.65s` average local CPU latency), and Ruff/Black lint checks.",
+        "Covered the application with 114 pytest checks and ran an offline benchmark against annotated gold sample contracts (`100%` clause recall, `100%` character-offset quote match, `9/10` answerable Q&A accuracy, `5/5` unanswerable refusals and `0.65s` average local CPU pipeline latency), alongside Ruff and Black formatting checks.",
       limitations: [
-        "Not a substitute for qualified legal counsel; risk descriptions filter out definitive legal claims ('illegal', 'void', 'unenforceable').",
-        "Rule-based simplification can read mechanically on multi-clause boilerplate compared with generative LLMs.",
-        "LEDGAR DistilBERT weights originate from US corporate filings, and NLP rules currently target English documents only.",
+        "Informational tool only, not legal advice; risk outputs filter out definitive legal verdicts such as 'illegal' or 'void'.",
+        "Rule-based rewriting keeps numbers intact but can sound more mechanical than generative prose on long boilerplate sentences.",
+        "LEDGAR DistilBERT weights come from US corporate filings, and current rules only support English text.",
       ],
       learned:
-        "Combining lexical retrieval, dense embeddings and deterministic verification checks creates more predictable and auditable behaviour on sensitive documents than relying on a single generative prompt.",
+        "Combining lexical search, dense embeddings and strict substring verification makes document analysis far easier to audit than prompting a single large language model.",
     },
   },
   {
@@ -103,9 +105,9 @@ for chunk in chunks:
     filterTags: ["backend", "full"],
     stack: ["TypeScript", "Node.js", "Express.js", "Next.js", "MongoDB", "Redis", "Socket.IO"],
     homeSummary:
-      "A Discord management platform that brings moderation, member verification and support tickets into a shared administrative dashboard with live event updates.",
+      "A Discord management platform for moderation, member verification and support tickets, with a web dashboard that receives live updates.",
     contribution:
-      "I structured the npm-workspaces monorepo across three TypeScript applications and two shared packages, wiring Discord gateway events through Express and Socket.IO to the Next.js console.",
+      "I connected Discord events to the administrative dashboard through a TypeScript backend and real-time communication layer.",
     repoUrl: "https://github.com/rishi-chowdary/Ghost-Corporation",
     liveUrl: "https://ghost-corp.vercel.app/",
     diagramThumb: true,
@@ -114,38 +116,38 @@ for chunk in chunks:
       widths: [720, 1280],
       width: 1280,
       height: 800,
-      alt: "Ghost Corporation Ghost Shield administrative sign-in portal deployed on Vercel.",
-      caption: "Public administrative authentication gate (`Ghost Shield`) protecting guild controls.",
+      alt: "Ghost Corporation Ghost Shield administrative authentication portal.",
+      caption: "Public administrative sign-in portal protecting server moderation and ticket controls.",
     },
     caseStudy: {
       teamAndTimeline: "Solo Developer · Late 2026",
       overview:
-        "Ghost Corporation connects community operations inside Discord with a browser-based administrative control plane. Moderators manage anti-nuke shield rules, ticket panels, role verification, welcome/goodbye embeds and server playlists without exposing bot credentials on the client.",
+        "Ghost Corporation brings Discord community moderation, role verification, ticket panels and server audio management into a shared administrative web console without exposing bot tokens to browser clients.",
       problem:
-        "Running a Discord bot alongside a web dashboard often leads to duplicated Mongoose schemas, mismatched configuration validation and stale browser views whenever moderators run slash commands directly inside Discord.",
+        "Running a Discord bot separately from its web dashboard easily leads to duplicated database schemas and stale browser state whenever moderators act inside Discord itself.",
       role:
-        "I architected the TypeScript monorepo (`apps/bot`, `apps/api`, `apps/dashboard`, `packages/database`, `packages/shared`), built the Express + Socket.IO API gateway and created the Next.js administrative portal.",
+        "I structured the TypeScript npm-workspaces monorepo (`apps/bot`, `apps/api`, `apps/dashboard`, `packages/database`, `packages/shared`), built the Express + Socket.IO gateway and built the Next.js administrative dashboard.",
       functionality: [
-        "Discord event listeners and slash commands using `discord.js` v14 and `@discordjs/voice` for moderation, verification buttons, ticket transcripts and server audio queues.",
-        "Shared Mongoose models and `ioredis` caching packaged in `@ghost-corp/database` so bot and API read/write identical guild schemas.",
-        "Express REST gateway secured with Helmet headers, CORS policies and `express-rate-limit`, paired with Socket.IO live updates.",
-        "Protected Next.js 14 dashboard supporting server switching, anti-nuke thresholds, multi-dropdown ticket panels and transcript archiving.",
+        "Discord event listeners and slash commands in `discord.js` v14 covering moderation, anti-nuke shield checks, verification buttons and ticket transcripts.",
+        "Shared Mongoose schemas and `ioredis` caching in `@ghost-corp/database` so the bot and API read and write consistent guild settings.",
+        "Express REST API protected with Helmet headers, CORS rules and rate limiting, paired with Socket.IO live event broadcasts.",
+        "Authenticated Next.js dashboard for switching Discord servers and editing shield, ticket, verification and welcome settings.",
       ],
       technicalDecisions: [
-        "Extracted database models and Redis connection management into a workspace package (`packages/database`) instead of maintaining separate schema definitions in the bot and API.",
-        "Separated the long-running Discord gateway + voice worker (`Render` / `PM2`) from the Vercel-hosted Next.js frontend to handle persistent WebSocket and voice stream requirements cleanly.",
+        "Moved Mongoose models and Redis connection pools into shared workspace packages (`packages/database`) instead of duplicating database logic across the bot and API.",
+        "Separated the persistent Discord gateway worker from the serverless Next.js dashboard so long-lived WebSocket connections stay isolated.",
       ],
       challengesAndSolutions: [
-        "Challenge: Changes triggered by slash commands inside Discord left open administrative browser tabs out of sync, while music streaming encountered upstream YouTube throttling on cloud hosts.",
-        "Solution: Broadcast guild mutations over Socket.IO channels to connected dashboard sessions and added resilient fallback audio source resolution with `ffmpeg-static` raw PCM piping.",
+        "When moderators ran slash commands inside Discord, open dashboard pages fell out of sync, while server music playback also hit upstream stream throttling on cloud hosts.",
+        "I wired guild mutations through Socket.IO so the browser updates live, and added fallback stream handling with `ffmpeg-static` PCM piping.",
       ],
       testing:
-        "Verified across TypeScript project builds (`tsc -b` across all five workspaces) and live deployment of the `Ghost Shield` frontend at `ghost-corp.vercel.app` (verified HTTP 200).",
+        "Compiled all five TypeScript packages via `tsc -b` during development and checked the deployed `Ghost Shield` sign-in flow at ghost-corp.vercel.app.",
       limitations: [
-        "Public visitors see only the `Ghost Shield` authentication portal; guild configuration tabs require valid administrator credentials and a connected Discord server.",
+        "The live URL opens only the `Ghost Shield` login screen publicly; moderation tabs require administrator credentials and an active Discord guild.",
       ],
       learned:
-        "Sharing typed schemas across runtime boundaries inside a monorepo eliminates drift early, while decoupling gateway workers from serverless frontends keeps deployment targets clean.",
+        "Keeping API and dashboard types in shared workspace packages caught inconsistent data structures early before runtime.",
     },
   },
   {
@@ -159,9 +161,9 @@ for chunk in chunks:
     filterTags: ["full", "backend"],
     stack: ["Java", "Servlets", "JDBC", "MySQL", "JavaScript", "Supabase"],
     homeSummary:
-      "A campus lost-and-found platform where students report missing belongings with photos and location coordinates, browse reports and contact finders privately.",
+      "A campus lost-and-found platform where students can report missing belongings, browse found items and contact each other.",
     contribution:
-      "I designed the database schema and reporting workflow—building an initial Java Servlets + JDBC + MySQL backend before shipping a serverless JavaScript + Supabase deployment.",
+      "I designed the reporting workflow and database schema, developing an initial Java backend before deploying a JavaScript and Supabase version.",
     repoUrl: "https://github.com/rishi-chowdary/Lost-Link",
     liveUrl: "https://lost-link-kappa.vercel.app/lostlink/index.html",
     media: {
@@ -169,8 +171,8 @@ for chunk in chunks:
       widths: [720, 1280],
       width: 1280,
       height: 800,
-      alt: "LostLink lost item reporting form with category selection, detailed description, date, location and optional photo upload.",
-      caption: "Live LostLink item reporting form (`postlost.html`) capturing category, location, optional GPS coordinates and photos.",
+      alt: "LostLink lost item reporting form showing item name, category, description, date, location and photo upload fields.",
+      caption: "Live lost-item reporting workflow (postlost.html) with category, location, optional coordinates and photo upload.",
     },
     gallery: [
       {
@@ -178,63 +180,39 @@ for chunk in chunks:
         widths: [720, 1280],
         width: 1280,
         height: 800,
-        alt: "LostLink landing interface highlighting item cards and reporting actions.",
-        caption: "LostLink live Vercel entry page and sample item card.",
+        alt: "LostLink landing page highlighting item reporting and found item previews.",
+        caption: "LostLink entry page and sample item card preview.",
       },
     ],
     caseStudy: {
       teamAndTimeline: "Solo Developer · 2026",
       overview:
-        "LostLink helps students report lost or found belongings across campus without relying on scattered group chat messages. Note the two distinct versions: the original backend was built with Java Servlets, JDBC and MySQL packaged for Apache Tomcat 9, while the live static Vercel deployment runs HTML5/JavaScript directly against Supabase.",
+        "LostLink gives university students a single place to report lost or found belongings with photographs and location details instead of losing notices inside busy chat groups. The project has two distinct versions: an initial Java Servlets, JDBC and MySQL backend packaged for Apache Tomcat 9, and the current static HTML/JavaScript + Supabase deployment.",
       problem:
-        "Short text posts about a missing phone, ID card or backpack rarely contain enough detail to verify ownership, and contacting a stranger across campus often exposes personal phone numbers prematurely.",
+        "Short text posts like 'lost black bag' rarely help students distinguish similar belongings, and posting phone numbers publicly creates unnecessary privacy friction.",
       role:
-        "I designed the relational schema (`profiles`, `lost_items`, `found_items`, `complaints`, `messages`), implemented authentication and photo uploads, and built the client-side encrypted messaging layer.",
+        "I designed the relational tables (`profiles`, `lost_items`, `found_items`, `complaints`, `messages`), implemented the reporting and browsing pages, and connected real-time Supabase messaging.",
       functionality: [
-        "Structured lost and found item reports capturing category, colour, dimensions, date, location, optional latitude/longitude coordinates and uploaded photographs.",
-        "Community item feed and filtering across lost and found submissions, plus administrative moderation and complaint handling.",
-        "Direct in-app messaging backed by Supabase Realtime presence, typing indicators, read receipts and browser-side Web Crypto encryption (`PBKDF2` + `AES-GCM-256`).",
+        "Structured lost and found item forms capturing category, colour, dimensions, date, location, optional coordinates and item photos.",
+        "Community feed and item lookup alongside user dashboards and complaint submission.",
+        "In-app direct messaging with live delivery, typing indicators and read receipts via Supabase Realtime.",
       ],
       technicalDecisions: [
-        "Clearly separated the Tomcat 9 Java Servlets architecture (demonstrating JDBC and relational MySQL engineering) from the serverless Vercel + Supabase edition (allowing zero-cost static hosting without an always-on servlet container).",
-        "Added client-side `AES-GCM-256` encryption in `lostlink/js/crypto.js` so message payloads stored in Postgres hold ciphertext rather than plaintext.",
+        "Kept a clear separation between the Java Servlets/Tomcat 9 architecture and the static Vercel + Supabase client deployment so the project could run publicly without maintaining a hosted servlet server.",
+        "Added photo and location fields early in the schema so finders and owners could verify visual details before messaging.",
       ],
       challengesAndSolutions: [
-        "Challenge: Early inbox reloads triggered double notifications and slow key derivation during rendering of conversation previews.",
-        "Solution: Cached derived `CryptoKey` instances per conversation pair in memory, decrypted sidebar previews in parallel and separated historical unread badges from real-time Supabase `INSERT` notifications.",
+        "Initial inbox loads triggered duplicate unread notifications when re-reading older message rows.",
+        "I separated historical unread counts on conversation threads from live `INSERT` listeners so notifications only fire for newly arriving messages.",
       ],
-      codeSnippet: {
-        title: "Client-side Web Crypto Key Derivation (`lostlink/js/crypto.js`)",
-        language: "javascript",
-        code: `async function _deriveKey(uid1, uid2) {
-  const [a, b] = [uid1, uid2].sort();
-  const cacheKey = \`\${a}|\${b}\`;
-  if (_keyCache.has(cacheKey)) return _keyCache.get(cacheKey);
-
-  const raw = await crypto.subtle.importKey(
-    'raw',
-    new TextEncoder().encode(\`LL_MSG_\${a}_\${b}\`),
-    { name: 'PBKDF2' },
-    false,
-    ['deriveKey']
-  );
-  return crypto.subtle.deriveKey(
-    { name: 'PBKDF2', salt: _SALT, iterations: 10_000, hash: 'SHA-256' },
-    raw,
-    { name: 'AES-GCM', length: 256 },
-    false,
-    ['encrypt', 'decrypt']
-  );
-}`,
-      },
       testing:
-        "Verified live static routes on Vercel (`lost-link-kappa.vercel.app/lostlink/index.html` and `postlost.html`, HTTP 200) and relational table schemas in `supabase_schema.sql`.",
+        "I checked that the public reporting pages (`index.html`, `postlost.html`) loaded cleanly on Vercel and reviewed how the SQL schema represented lost and found items, user profiles and complaints.",
       limitations: [
-        "The live Vercel URL hosts the static JavaScript + Supabase version, not the earlier Java Servlet/Tomcat `.war` runtime.",
-        "Client-side message key derivation uses deterministic user-ID material for convenience rather than asymmetric key exchange.",
+        "The live Vercel URL serves the static JavaScript + Supabase edition, not the earlier Java Servlet and MySQL runtime.",
+        "The community feed and messaging pages require creating an account before browsing live student posts.",
       ],
       learned:
-        "Migrating a project across architectures clarifies which guarantees live in the database schema versus the transport layer, and keeping product messaging lightweight lowers friction for campus users.",
+        "Rebuilding the same schema across Java Servlets and Supabase showed clearly how much backend boilerplate changes when moving from manual JDBC queries to a hosted Postgres platform.",
     },
   },
 ];
@@ -246,44 +224,41 @@ export const additionalEngineering = [
     featured: false,
     year: "2026",
     title: "Android Remote Lab",
-    category: "Android Development & Device Testing",
+    category: "Android & Device Diagnostics",
     filterTags: ["backend"],
-    stack: ["Android", "Kotlin", "Python", "FastAPI", "SQLite", "Pytest"],
+    stack: ["Android", "Kotlin", "FastAPI", "SQLite", "Pytest"],
     homeSummary:
       "A privacy-focused Android diagnostics and local device testing platform that pairs authorized handsets, validates exported JSON reports and stores history in SQLite.",
-    contribution:
-      "I built the Kotlin Android diagnostic client, FastAPI backend, SHA-256 duplicate detection and automated test suite (85 Python tests and 3 JVM unit tests verified on host).",
     repoUrl: null,
-    repoNote: "Private repository",
     liveUrl: null,
     caseStudy: {
       teamAndTimeline: "Solo Developer · December 2026",
       overview:
-        "Android Remote Lab collects non-sensitive system diagnostics (battery, RAM, storage and local tool checks) from an Android device through explicit user interaction and sends validated JSON snapshots or user-approved WebRTC sessions to a local FastAPI dashboard.",
+        "Android Remote Lab collects non-sensitive device diagnostics (battery, RAM, storage and local hardware checks) through explicit user interaction and sends validated JSON snapshots or opt-in WebRTC sessions to a local FastAPI dashboard.",
       problem:
-        "Testing device diagnostic workflows repeatedly requires clear authorization boundaries, deterministic schema validation and duplicate filtering without relying on background telemetry or cloud storage.",
+        "Repeating device checks during development requires predictable authorization boundaries and duplicate filtering without relying on background telemetry.",
       role:
-        "I developed both the Kotlin/Jetpack Compose Android application (targeting API 37, supporting API 26+) and the Python FastAPI + SQLite dashboard server.",
+        "I built both the Kotlin/Jetpack Compose Android client (targeting API 37, supporting API 26+) and the Python FastAPI + SQLite dashboard server.",
       functionality: [
-        "Manual JSON diagnostic report export from Android and parameterized SQLite ingestion on localhost.",
-        "SHA-256 payload fingerprinting to prevent duplicate report imports alongside CSV/JSON export and historical comparison views.",
-        "Opt-in WebRTC camera/audio session preview that keeps local streams muted by default and stops captures immediately on navigation.",
+        "Manual JSON diagnostic export from Android and parameterized SQLite persistence on localhost.",
+        "SHA-256 report fingerprinting to skip duplicate imports, paired with historical trend charts and CSV/JSON export.",
+        "Opt-in WebRTC camera and audio preview that starts muted by default and stops capture immediately on navigation.",
       ],
       technicalDecisions: [
-        "Bound the FastAPI service strictly to `127.0.0.1` and blocked cleartext traffic and screenshots (`FLAG_SECURE`) on sensitive Android camera/GPS/library screens.",
-        "Replaced live remote shell execution with explicit, user-triggered snapshot export to keep privacy boundaries clear.",
+        "Bound the FastAPI server strictly to `127.0.0.1`, blocked cleartext HTTP traffic and protected camera/GPS/library views with `FLAG_SECURE`.",
+        "Chose explicit snapshot export over silent background collection to keep device permissions minimal and auditable.",
       ],
       challengesAndSolutions: [
-        "Challenge: Ensuring optional local media tools did not silently request broad storage or background location permissions.",
-        "Solution: Scoped permissions per feature, audited the built APK manifest via `aapt` and verified `apksigner` v2 and `zipalign` checks in Phase 10.",
+        "Optional camera, GPS and microphone tools needed strict permission isolation so normal diagnostics never requested unnecessary access.",
+        "Scoped each permission to its dedicated tool screen and audited the compiled APK manifest via `aapt`, `apksigner` and `zipalign`.",
       ],
       testing:
-        "Host regression suite (`python -m pytest tests -q -W error`) verified 85 passing backend and dashboard tests in 1.26s, alongside 3 passing JVM unit tests (`assembleDebug`, `testDebugUnitTest`, `lintDebug` with 0 errors in Phase 10).",
+        "Automated host checks ran `85` passing Python tests (`pytest`) for the backend and dashboard alongside `3` JVM unit tests and clean `lintDebug` builds in Android Gradle.",
       limitations: [
-        "Diagnostics represent explicit point-in-time snapshots rather than continuous background telemetry; SQLite storage is unencrypted at rest and Phase 10 checks were executed on host prior to physical device instrumentation.",
+        "Diagnostics represent manual snapshots rather than continuous telemetry; SQLite storage is unencrypted locally and automated checks ran on host prior to full on-device instrumentation.",
       ],
       learned:
-        "Designing mobile-to-backend tools with strict consent boundaries early simplifies manifest auditing and prevents accidental privilege creep.",
+        "Enforcing strict permission boundaries from the first commit keeps Android manifest audits predictable as new diagnostic tools are added.",
     },
   },
   {
@@ -294,40 +269,38 @@ export const additionalEngineering = [
     title: "TeamFlow",
     category: "Real-Time Collaboration",
     filterTags: ["full", "backend"],
-    stack: ["Node.js", "Express.js", "MongoDB", "JavaScript", "Server-Sent Events"],
+    stack: ["Node.js", "Express.js", "MongoDB", "Server-Sent Events"],
     homeSummary:
-      "A collaborative task management application with shared Kanban boards, OTP email verification, role-based access control and live board synchronization over Server-Sent Events.",
-    contribution:
-      "I implemented the Express REST API, MongoDB models, JWT/bcrypt authentication with Gmail OTP verification and the SSE event broadcaster.",
+      "A collaborative task management application with shared Kanban boards, OTP email verification, role-based permissions and live updates via Server-Sent Events.",
     repoUrl: "https://github.com/rishi-chowdary/TeamFlow",
     liveUrl: null,
     caseStudy: {
       teamAndTimeline: "Solo Developer · May 2026",
       overview:
-        "TeamFlow enables project teams to organize boards, assign tasks and manage Admin vs Member permissions with live updates across open browser sessions.",
+        "TeamFlow helps small teams organize projects, assign tasks across Kanban columns and control Admin versus Member permissions with live board synchronization.",
       problem:
-        "Teammates viewing the same project board often work off stale state unless task edits, status transitions and assignments propagate automatically.",
+        "Two teammates updating tasks on separate tabs quickly end up looking at stale board columns unless task changes propagate automatically.",
       role:
-        "I built the full Node.js/Express backend, Mongoose schemas, role-checking middleware, member/admin portals and client-side `EventSource` subscription.",
+        "I built the Express REST API, MongoDB models, JWT/bcrypt authentication with Gmail OTP verification and the SSE broadcast loop.",
       functionality: [
-        "6-digit OTP email verification via Nodemailer, bcrypt password hashing and 24-hour JWT sessions.",
-        "Project creation, email member invitations, role-based task assignments and dedicated Admin/Member dashboards.",
-        "Server-Sent Events endpoint (`/api/events`) broadcasting task creation, updates and deletions to active clients.",
+        "6-digit OTP email signup verification via Nodemailer, bcrypt password hashing and 24-hour JWT sessions.",
+        "Project creation, member invitations, task assignments and separate Admin and Member dashboard views.",
+        "Server-Sent Events stream (`/api/events`) pushing task creation, edits and deletions to connected browsers.",
       ],
       technicalDecisions: [
-        "Selected native Server-Sent Events (`text/event-stream`) instead of bidirectional WebSockets because task mutations already arrive over authenticated REST endpoints and clients only need one-way state invalidation.",
+        "Used native Server-Sent Events (`EventSource`) instead of WebSockets because mutations already go through standard Express REST routes and browsers only need one-way change events.",
       ],
       challengesAndSolutions: [
-        "Challenge: Handling disconnected browser clients inside the active `sseClients` map without throwing unhandled write errors.",
-        "Solution: Wrapped stream writes in guarded cleanup handlers and attached `req.on('close')` listeners to prune closed client sockets.",
+        "Closing or refreshing browser tabs left stale response streams inside the active client map.",
+        "Attached `req.on('close')` cleanup handlers and guarded writes so disconnected sockets are removed safely.",
       ],
       testing:
-        "Verified authentication, project membership routes, task CRUD and SSE broadcast events locally against MongoDB Atlas (note: the earlier Railway preview URL now returns 404 and is intentionally omitted).",
+        "Tested authentication, role middleware, task CRUD routes and live SSE refreshes locally against MongoDB.",
       limitations: [
-        "No longer hosted on a live preview URL; runs locally against MongoDB and SMTP credentials.",
+        "Runs locally with MongoDB and SMTP configuration; no active cloud preview is currently hosted.",
       ],
       learned:
-        "Unidirectional Server-Sent Events keep real-time invalidation simple when mutations already pass through standard REST middleware.",
+        "Unidirectional Server-Sent Events keep real-time UI synchronization simple when all writes already flow through REST endpoints.",
     },
   },
   {
@@ -340,9 +313,7 @@ export const additionalEngineering = [
     filterTags: ["full", "backend"],
     stack: ["React", "TypeScript", "Express.js", "Supabase", "JWT"],
     homeSummary:
-      "A lead management application connecting a public enquiry form with a private JWT-protected administrative dashboard for searching, updating and exporting customer enquiries.",
-    contribution:
-      "I built the React 19 + TypeScript frontend, shared Zod validation schemas, Express rate-limited API and Supabase persistence.",
+      "A lead management application connecting a public enquiry form with a JWT-protected admin dashboard for searching, updating and exporting customer leads.",
     repoUrl: "https://github.com/rishi-chowdary/LeadDesk-Mini-Auth",
     liveUrl: "https://lead-desk-mini-auth.vercel.app/",
     media: {
@@ -350,36 +321,36 @@ export const additionalEngineering = [
       widths: [720, 1280],
       width: 1280,
       height: 800,
-      alt: "LeadDesk Mini public enquiry landing page and metrics overview.",
-      caption: "Public enquiry portal connected to the private admin lead dashboard.",
+      alt: "LeadDesk Mini enquiry portal and dashboard overview.",
+      caption: "Public enquiry form paired with a protected administrative lead dashboard.",
     },
     caseStudy: {
       teamAndTimeline: "Solo Developer · July 2026",
       overview:
-        "LeadDesk Mini separates unauthenticated lead capture from authenticated administrative triage. Visitors submit validated enquiries without logging in, while staff sign in to search leads, transition statuses (`New`, `Contacted`, `Closed`) and export CSV reports.",
+        "LeadDesk Mini separates unauthenticated lead submission from private staff triage. Visitors submit validated enquiries on the landing page while administrators sign in to filter leads, update statuses (`New`, `Contacted`, `Closed`) and export CSV sheets.",
       problem:
-        "Businesses need frictionless public enquiry capture without exposing customer contact records to unauthenticated reads or unvalidated spam submissions.",
+        "Enquiry forms need to be open to every visitor without exposing customer contact records to unauthorized reads or automated spam.",
       role:
-        "I built the React Hook Form + Zod frontend, Express serverless API (`api/submit-lead.ts` and `server/app.ts`) with rate limiting and HTML escaping, and Supabase PostgreSQL schema.",
+        "I built the React 19 + TypeScript UI, shared Zod schemas, rate-limited Express API (`server/app.ts` and `api/submit-lead.ts`) and Supabase schema.",
       functionality: [
-        "Dual-side Zod validation (client React Hook Form + server API) with rate limiting on `POST` submissions.",
-        "JWT-authenticated admin portal featuring instant search, status filtering, status mutation and one-click CSV export.",
-        "Graceful local-storage fallback demo mode when Supabase environment keys are not configured.",
+        "Client and server Zod validation with per-minute rate limiting and HTML entity escaping on lead submissions.",
+        "JWT-protected admin dashboard supporting live search, status filters, status updates and one-click CSV export.",
+        "Local demo-storage fallback when Supabase credentials are absent.",
       ],
       technicalDecisions: [
-        "Used shared Zod validation rules and server-side `he` entity escaping alongside Express rate limits rather than trusting client-side validation alone.",
+        "Shared Zod validation schemas across the React form and Express API rather than trusting client-side validation alone.",
       ],
       challengesAndSolutions: [
-        "Challenge: Separating public `INSERT` permissions from protected `SELECT`/`UPDATE`/`DELETE` operations across both Express routes and Vercel serverless functions.",
-        "Solution: Isolated public submission onto a dedicated rate-limited endpoint and enforced JWT verification middleware across administrative routes.",
+        "Public submission routes and private staff queries required distinct access boundaries across local Express and Vercel serverless functions.",
+        "Isolated public `POST` intake onto a rate-limited endpoint while guarding read, update and delete routes behind JWT verification.",
       ],
       testing:
-        "Verified production TypeScript build (`tsc -b && vite build`) and live deployment at `lead-desk-mini-auth.vercel.app` (HTTP 200).",
+        "Checked TypeScript compilation (`tsc -b && vite build`), form validation edge cases and the live Vercel deployment.",
       limitations: [
-        "Single-admin authentication credential configuration intended for small-team evaluation rather than multi-tenant RBAC.",
+        "Uses a single-admin credential model suited for small-team demos rather than multi-tenant RBAC.",
       ],
       learned:
-        "Keeping public write paths isolated from private read/update endpoints makes rate limiting and validation straightforward.",
+        "Keeping public write paths isolated from protected read routes simplifies both rate limiting and server-side validation.",
     },
   },
 ];
@@ -394,11 +365,9 @@ export const featuredClients = [
     title: "Sonu Car Accessories",
     industry: "Automotive E-Commerce",
     filterTags: ["clients", "full"],
-    stack: ["Next.js", "TypeScript", "Supabase", "Razorpay", "Tailwind CSS"],
+    stack: ["Next.js", "TypeScript", "Supabase", "Razorpay"],
     homeSummary:
-      "I developed an automotive accessories storefront where customers browse products by vehicle compatibility, choose online checkout or cash on delivery, and place orders backed by an admin portal.",
-    responsibilities:
-      "Storefront UI, vehicle-fitment filtering, Razorpay & COD checkout, inventory/order management and GST invoice printing.",
+      "I developed an automotive storefront with vehicle-based product filtering, online payments, cash on delivery and administrative tools for inventory and order management.",
     liveUrl: "https://sonucaraccessories.in/",
     repoUrl: null,
     media: {
@@ -406,41 +375,41 @@ export const featuredClients = [
       widths: [640, 1280],
       width: 1280,
       height: 800,
-      alt: "Sonu Car Accessories desktop storefront showing vehicle fitment selector and Shakarpur workshop hero.",
-      caption: "Desktop storefront featuring vehicle-specific fitment discovery and workshop services.",
+      alt: "Sonu Car Accessories desktop storefront showing vehicle fitment selector and workshop services.",
+      caption: "Desktop storefront with vehicle-specific compatibility discovery and workshop booking.",
     },
     mobileMedia: {
       base: "/assets/clients/sonu-mobile",
       widths: [420],
       width: 420,
       height: 909,
-      alt: "Sonu Car Accessories mobile layout showing responsive search bar and action buttons.",
-      caption: "Mobile shopping layout with quick WhatsApp query and bottom navigation bar.",
+      alt: "Sonu Car Accessories mobile layout showing search bar, accessories and bottom navigation.",
+      caption: "Mobile shopping view with quick WhatsApp enquiries and bottom navigation.",
     },
     caseStudy: {
       overview:
-        "Built for an automotive accessories shop and fitting workshop in Shakarpur, Delhi (`sonucaraccessories.in`), enabling customers across India to find vehicle-compatible accessories, book studio installations and pay online or via cash on delivery.",
+        "Built for an automotive accessories shop and installation studio in Shakarpur, Delhi (`sonucaraccessories.in`), helping car owners match accessories to their vehicle model, book installations and pay online or via cash on delivery.",
       problem:
-        "Car owners buying infotainment units, mats, cameras or lighting frequently abandon generic catalogues when they cannot confirm whether a part fits their specific car model and variant.",
+        "Customers buying car infotainment units, floor mats or dashcams often leave generic stores when they cannot confirm whether a part fits their exact car variant.",
       role:
-        "I designed and developed the Next.js 16 App Router storefront, Supabase PostgreSQL schema, Razorpay signature-verified checkout, cash-on-delivery enforcement, admin inventory tools and printable GST invoice views.",
+        "I built the Next.js App Router storefront, Supabase PostgreSQL schema, Razorpay checkout and COD flow, admin inventory tools and printable GST tax invoices.",
       functionality: [
-        "Product catalogue with instant search, 3-state vehicle-fitment compatibility (`verified_compatible`, `needs_confirmation`, `not_verified`), side-by-side comparison (`/compare`) and a 5-step sound system configurator (`/builder`).",
-        "Integer-paise server-authoritative checkout supporting Razorpay (UPI, cards, netbanking with HMAC SHA-256 verification and idempotent webhook logging) plus Cash on Delivery capped at ₹10,000.",
-        "Administrative portal for catalog updates, stock audit adjustments, order fulfillment status, installation slot bookings and warranty registration.",
+        "Product catalogue with instant search, 3-state vehicle fitment checks, side-by-side comparison and a 5-step audio configurator.",
+        "Server-calculated integer-paise checkout supporting Razorpay (HMAC signature checking and webhook idempotency) alongside Cash on Delivery capped at ₹10,000.",
+        "Admin portal for catalog updates, stock audit adjustments, order tracking, installation bookings and warranty registration.",
       ],
       technicalDecisions: [
-        "Performed all monetary calculations on the server in integer paise using live Supabase catalog prices rather than trusting client-submitted totals.",
-        "Used Next.js App Router with static prerendering across product routes and cache-invalidated Supabase queries for up-to-date pricing.",
+        "Computed every order total on the server in integer paise using current Supabase prices rather than accepting client-side cart totals.",
+        "Prerendered product routes with Next.js App Router while refreshing catalog prices through cache-controlled Supabase queries.",
       ],
       challengesAndSolutions: [
-        "Challenge: Free-shipping and fixed-amount coupons risked driving small cart subtotals to zero or creating mismatched tax invoice totals.",
-        "Solution: Added strict server-side coupon floor checks, single-page isolated print stylesheets for GST invoices and explicit stock audit logs on product updates.",
+        "Fixed-amount and free-shipping coupons risked pulling small cart totals below zero or misaligning printed GST invoice rows.",
+        "Added server-side coupon floor validation, isolated print stylesheets for single-page GST invoices and audit logs for inventory edits.",
       ],
       testing:
-        "Covered core business logic with 22 Vitest unit/integration tests, ESLint checks, Next.js production build checks and live domain verification (`sonucaraccessories.in`, HTTP 200).",
+        "Ran 22 Vitest unit and integration tests covering checkout calculations and coupons, ESLint checks and production Next.js builds before shipping to `sonucaraccessories.in`.",
       learned:
-        "Commercial e-commerce code lives or dies by server-side price validation, idempotent payment webhooks and clear operational tools for non-technical shop owners.",
+        "Real retail software depends just as much on server-side price integrity and clear shop-floor admin screens as on storefront design.",
     },
   },
   {
@@ -452,11 +421,9 @@ export const featuredClients = [
     title: "Krisha Event Co",
     industry: "Events & Celebration Services",
     filterTags: ["clients", "full"],
-    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "WhatsApp"],
+    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     homeSummary:
-      "I developed a website for an event planning business in Noida and Delhi NCR where customers explore decoration services, browse galleries and request quotes via form or WhatsApp.",
-    responsibilities:
-      "Service catalogue architecture, gallery & reel showcases, WhatsApp enquiry routing, structured quote form and admin portal.",
+      "I built an event planning website where customers can explore decoration services, browse galleries and request quotations through WhatsApp or an enquiry form.",
     liveUrl: "https://krishaeventco.in/",
     repoUrl: null,
     media: {
@@ -464,40 +431,40 @@ export const featuredClients = [
       widths: [640, 1280],
       width: 1280,
       height: 800,
-      alt: "Krisha Event Co desktop website displaying event services and quote request calls to action.",
-      caption: "Desktop landing page and service overview for Krisha Event Co.",
+      alt: "Krisha Event Co desktop website displaying celebration services and quote request actions.",
+      caption: "Desktop landing page and celebration service overview for Krisha Event Co.",
     },
     mobileMedia: {
       base: "/assets/clients/krisha-mobile",
       widths: [420],
       width: 420,
       height: 909,
-      alt: "Krisha Event Co mobile view displaying responsive service grid and WhatsApp quote shortcut.",
-      caption: "Mobile service discovery and quick WhatsApp quote workflow.",
+      alt: "Krisha Event Co mobile website displaying 2x2 service grid and WhatsApp quote action.",
+      caption: "Mobile service catalogue and direct WhatsApp enquiry flow.",
     },
     caseStudy: {
       overview:
-        "Built for Krisha Event Co (`krishaeventco.in`), an event decor and celebration planning team serving Noida, Delhi and NCR. The website organizes 14+ celebration and corporate add-on services alongside visual galleries and direct enquiry channels.",
+        "Built for Krisha Event Co (`krishaeventco.in`), an event decor and celebration team operating across Noida, Delhi and NCR. The site presents over 14 celebration and corporate add-on services alongside galleries and direct enquiry options.",
       problem:
-        "Event clients rarely fit one rigid booking form: some want to browse past decor setups and submit event dates through a structured form, while others prefer messaging a coordinator directly on WhatsApp.",
+        "Families and event organizers rarely follow a single enquiry path: some want to browse past decor setups and fill out a structured date form, while others want to message a planner straight on WhatsApp.",
       role:
-        "I developed the Next.js 16 + TypeScript application, Supabase PostgreSQL storage, admin image/reel management portal and mobile-first responsive layouts.",
+        "I built the Next.js and TypeScript application, Supabase storage integration, administrative media controls and mobile-first layouts.",
       functionality: [
-        "Service discovery across birthdays, engagements, anniversaries and corporate events with visual decor galleries and native video reel playback.",
-        "Dual enquiry workflow combining country-code validated contact forms with pre-filled WhatsApp quote routing.",
-        "Administrative portal for updating homepage imagery and managing service/reel entries.",
+        "Service browsing across birthdays, engagements, anniversaries and corporate events with visual decor galleries and native MP4 reel previews.",
+        "Dual enquiry workflow pairing country-code validated contact forms with pre-filled WhatsApp quote messages.",
+        "Admin portal for updating homepage photography and managing service entries.",
       ],
       technicalDecisions: [
-        "Moved contact forms higher in the mobile viewport and replaced third-party embed frames with native MP4 playback to reduce layout shift and improve mobile responsiveness.",
+        "Replaced third-party social embed iframes with native MP4 video playback and positioned enquiry forms higher on mobile screens.",
       ],
       challengesAndSolutions: [
-        "Challenge: Balancing heavy visual event photography and Instagram reels against fast mobile page loads.",
-        "Solution: Configured responsive grid layouts, streamlined asset loading and native video rendering without heavy social-embed scripts.",
+        "Heavy photo galleries and external embeds slowed mobile rendering and pushed enquiry forms far down the page.",
+        "Streamlined media rendering with responsive 2×2 grids on mobile and native video elements without third-party embed scripts.",
       ],
       testing:
-        "Verified production Next.js builds, mobile form validation (country-code and digit length enforcement) and live deployment at `krishaeventco.in` (HTTP 200).",
+        "Checked responsive layouts, country-code phone length validation and Next.js production builds on `krishaeventco.in`.",
       learned:
-        "Iterating directly with an active events business showed how small mobile layout refinements—like moving enquiry triggers up and avoiding external iframe embeds—make customer outreach much smoother.",
+        "Working directly with an active event team showed how prioritizing fast mobile navigation and visible WhatsApp triggers leads to practical client feedback.",
     },
   },
   {
@@ -509,11 +476,9 @@ export const featuredClients = [
     title: "The Chocolate Bouquets",
     industry: "Custom Gifting & E-Commerce",
     filterTags: ["clients", "full"],
-    stack: ["React", "TypeScript", "Supabase", "Tailwind CSS", "WhatsApp"],
+    stack: ["React", "TypeScript", "Supabase", "Tailwind CSS"],
     homeSummary:
-      "A custom gifting storefront where customers browse chocolate bouquets, flower bouquets and personalized hampers by occasion and send customisation requests directly.",
-    responsibilities:
-      "Occasion-based catalogue, product & category admin panel, SEO metadata/JSON-LD and WhatsApp customisation flow.",
+      "A custom gifting storefront where customers can browse bouquets and personalized hampers by occasion and request custom arrangements.",
     liveUrl: "https://thechocolatebouquets.in/",
     repoUrl: null,
     media: {
@@ -521,40 +486,40 @@ export const featuredClients = [
       widths: [640, 1280],
       width: 1280,
       height: 800,
-      alt: "The Chocolate Bouquets desktop storefront showcasing handcrafted chocolate bouquets and customisation actions.",
-      caption: "Desktop storefront highlighting custom gifting collections and category navigation.",
+      alt: "The Chocolate Bouquets desktop storefront showcasing handcrafted chocolate bouquets and customisation options.",
+      caption: "Desktop storefront highlighting custom gifting collections and occasion navigation.",
     },
     mobileMedia: {
       base: "/assets/clients/bouquet-mobile",
       widths: [420],
       width: 420,
       height: 909,
-      alt: "The Chocolate Bouquets mobile view displaying category swipe strip and shopping actions.",
-      caption: "Mobile storefront with category browsing and zero horizontal overflow.",
+      alt: "The Chocolate Bouquets mobile storefront with category strip and shopping actions.",
+      caption: "Mobile storefront with clean category cards and zero horizontal overflow.",
     },
     caseStudy: {
       overview:
-        "Developed for The Chocolate Bouquets (`thechocolatebouquets.in`), enabling gift buyers to browse handcrafted chocolate arrangements, men's and women's hampers and custom occasion gifts across India.",
+        "Developed for The Chocolate Bouquets (`thechocolatebouquets.in`), allowing shoppers to explore handcrafted chocolate bouquets, flower arrangements and personalized gift hampers across India.",
       problem:
-        "Unlike standardized off-the-shelf items, personalized gift hampers require visual inspiration paired with quick customisation requests for chocolates, ribbons, notes and occasion themes.",
+        "Bespoke gifts vary by occasion, chocolate mix and budget, so shoppers need clear visual examples before asking for custom changes.",
       role:
-        "I built the React 19 + TypeScript + Vite storefront, Supabase product and category backend, admin picture upload controls, dynamic per-page SEO/JSON-LD metadata and mobile responsiveness fixes.",
+        "I built the React and TypeScript storefront with Vite, connected Supabase product and category tables, added admin picture upload controls and configured SEO metadata.",
       functionality: [
-        "Occasion and recipient category browsing (`Bouquets`, `Men's Hampers`, `Women's Hampers`) with search and product detail views.",
-        "Guided customisation enquiry and WhatsApp order handoff alongside admin category and product image management.",
-        "PWA manifest configuration and structured product JSON-LD snippets.",
+        "Occasion and recipient browsing (`Bouquets`, `Men's Hampers`, `Women's Hampers`) with search and product previews.",
+        "Customisation enquiry and WhatsApp order handoff alongside admin category and product photo editing.",
+        "Structured JSON-LD product snippets and PWA configuration.",
       ],
       technicalDecisions: [
-        "Backed product and category listings with Supabase while keeping bespoke arrangement details flowing straight to WhatsApp so customers could adjust gift contents without checkout friction.",
+        "Stored product and category data in Supabase while routing custom gift modifications to WhatsApp so buyers can confirm personal touches before paying.",
       ],
       challengesAndSolutions: [
-        "Challenge: Wide mobile category strips caused subtle horizontal overflow on narrow screens, and non-technical store operators needed a way to update category images.",
-        "Solution: Eliminated right-side viewport overflow across narrow breakpoints and built category image upload/editing into the admin panel.",
+        "Horizontal category strips caused right-side overflow on narrow mobile screens, and store owners needed a way to swap category thumbnails themselves.",
+        "Fixed mobile viewport overflow across breakpoints and added category image upload controls to the admin panel.",
       ],
       testing:
-        "Verified production Vite + TypeScript builds (`tsc -b && vite build`), mobile overflow checks and live domain deployment (`thechocolatebouquets.in`, HTTP 200).",
+        "Checked TypeScript builds (`tsc -b && vite build`), mobile width rendering and live pages on `thechocolatebouquets.in`.",
       learned:
-        "Custom gifting sites benefit from clean visual category entry points and simple admin media management more than overly rigid checkout steps.",
+        "Custom gifting storefronts work best when visual discovery flows smoothly into direct customer communication and non-technical admin editing.",
     },
   },
 ];
@@ -563,36 +528,27 @@ export const additionalClients = [
   {
     slug: "driptown",
     title: "DripTown",
-    category: "Client / Commercial E-Commerce",
-    year: "2026",
     filterTags: ["clients", "full"],
-    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase"],
-    summary:
-      "Fashion e-commerce web application with category filtering, wishlist, shopping bag, product management admin dashboard and checkout workflow.",
+    stack: ["React", "TypeScript", "Supabase"],
+    summary: "Fashion e-commerce storefront with category filtering, wishlist and product management.",
     liveUrl: "https://driptown.in/",
     repoUrl: "https://github.com/rishi-chowdary/Drip-Town",
   },
   {
     slug: "bina-aircon",
     title: "Bina Aircon",
-    category: "Client Work · Local HVAC Services",
-    year: "2026",
     filterTags: ["clients"],
-    stack: ["HTML", "CSS", "JavaScript", "JSON-LD"],
-    summary:
-      "Fast, mobile-friendly service site for a Noida AC repair business structured around local SEO schema, service selection and WhatsApp visit requests.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    summary: "Local AC repair and maintenance site built for mobile search and WhatsApp visit requests.",
     liveUrl: "https://bina-aircon.vercel.app/",
     repoUrl: null,
   },
   {
     slug: "saikiran-digitals",
     title: "Saikiran Digitals",
-    category: "Client Work · Photography Studio",
-    year: "2026",
     filterTags: ["clients", "full"],
-    stack: ["React", "TypeScript", "Tailwind CSS", "Supabase"],
-    summary:
-      "Photography studio portfolio pairing curated wedding and portrait galleries with service packages and client booking enquiries.",
+    stack: ["React", "TypeScript", "Supabase"],
+    summary: "Photography portfolio linking wedding and portrait galleries with client booking enquiries.",
     liveUrl: "https://saikiran-digitals.vercel.app/",
     repoUrl: "https://github.com/rishi-chowdary/Saikiran-Digitals",
   },
@@ -605,33 +561,23 @@ export const currentlyBuilding = [
     category: "Multi-Tenant SaaS",
     status: "In active development",
     filterTags: ["building", "backend", "full"],
-    problem:
-      "Independent gyms, fitness centres and residential clubhouses often track members, attendance and fee renewals in spreadsheets without proper tenant isolation or audit trails.",
-    implemented: [
-      "Multi-tenant PostgreSQL architecture enforced with Row-Level Security (`FORCE RLS`) and separate database roles.",
-      "Split-token authentication, role-based access control, session management and member/plan lifecycle management.",
-      "Attendance logging, GST-aware invoicing, double-entry ledger entries, transactional outbox with ARQ/Redis and React frontend.",
-    ],
-    nextMilestone:
-      "Production hardening across modules, QR check-in rollout, automated WhatsApp fee reminders and optional biometric/door-access hardware integration.",
-    stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "React", "Docker"],
+    description:
+      "A multi-tenant platform for independent gyms and clubhouses to manage memberships, attendance and payments.",
+    focus: "Tenant isolation with PostgreSQL row-level security, split-token authentication and permissions.",
+    planned: "QR check-in rollout, automated WhatsApp fee reminders and door-access hardware support.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "React", "Docker"],
   },
   {
     slug: "ai-financial-os",
     title: "AI Financial OS",
-    category: "Financial Software & Artificial Intelligence",
+    category: "Financial Software & AI",
     status: "In active development",
     filterTags: ["building", "ai", "backend", "full"],
-    problem:
-      "Small businesses spend hours reconciling bank CSV/Excel exports into double-entry ledgers and GST categories while needing strict accounting guarantees.",
-    implemented: [
-      "Company setup, GST configuration, double-entry accounting core and CSV/Excel data ingestion via FastAPI + Alembic migrations.",
-      "Role-based permissions, audit logs and asynchronous background classification queues powered by Redis and ARQ.",
-      "Local Ollama provider abstraction (`qwen2.5` + `nomic-embed-text`) with deterministic rule engine and human-in-the-loop review queue.",
-    ],
-    nextMilestone:
-      "Refining local Ollama classification accuracy on real business ledgers and completing interactive financial reporting dashboards.",
-    stack: ["FastAPI", "PostgreSQL", "Redis", "ARQ", "Alembic", "Next.js", "Ollama", "Docker"],
+    description:
+      "An accounting workspace for businesses to import, organize and analyse financial transactions.",
+    focus: "Double-entry accounting core, CSV/Excel ingestion, GST setup and ARQ background jobs.",
+    planned: "Local Ollama transaction classification tuning and interactive financial reporting views.",
+    stack: ["FastAPI", "PostgreSQL", "Redis", "Next.js", "Ollama"],
   },
 ];
 
@@ -643,7 +589,7 @@ export const ideasAndResearch = [
     category: "Artificial Intelligence & Cybersecurity",
     filterTags: ["ai"],
     summary:
-      "Concept for a defensive workflow assistant to help security analysts triage logs, prioritise alerts and draft structured incident remediation notes.",
+      "Concept for a defensive workflow assistant to help security analysts triage logs, prioritise alerts and draft incident remediation notes.",
   },
   {
     slug: "surrogacy-verification-system",
@@ -652,7 +598,7 @@ export const ideasAndResearch = [
     category: "Digital Trust & Healthcare Compliance",
     filterTags: ["backend"],
     summary:
-      "Ongoing architecture and regulatory compliance research (`JanmaChain`) exploring privacy-preserving, tamper-evident verification workflows aligned with Indian surrogacy regulations.",
+      "Architecture and regulatory compliance research exploring privacy-preserving, tamper-evident verification records aligned with Indian surrogacy law.",
   },
   {
     slug: "kanoonsaathi-2-0",
@@ -661,7 +607,7 @@ export const ideasAndResearch = [
     category: "Legal Technology & AI",
     filterTags: ["ai"],
     summary:
-      "Proposed follow-on research to extend KanoonSaathi with Indian regional language support, side-by-side contract version comparison and broader statutory coverage.",
+      "Proposed follow-on research to extend KanoonSaathi with Indian regional language support, contract comparison and broader statutory coverage.",
   },
 ];
 
@@ -670,4 +616,3 @@ export const allCaseStudies = [
   ...additionalEngineering,
   ...featuredClients,
 ];
-

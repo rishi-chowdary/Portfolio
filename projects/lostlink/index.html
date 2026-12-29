@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>LostLink — Case Study | Rishi Chowdary</title>
-  <meta name="description" content="A campus lost-and-found platform where students report missing belongings with photos and location coordinates, browse reports and contact finders privately.">
+  <meta name="description" content="A campus lost-and-found platform where students can report missing belongings, browse found items and contact each other.">
   <link rel="canonical" href="https://rishi-chowdary-portfolio.vercel.app/projects/lostlink">
   <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
 
   <meta property="og:title" content="LostLink — Case Study | Rishi Chowdary">
-  <meta property="og:description" content="A campus lost-and-found platform where students report missing belongings with photos and location coordinates, browse reports and contact finders privately.">
+  <meta property="og:description" content="A campus lost-and-found platform where students can report missing belongings, browse found items and contact each other.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rishi-chowdary-portfolio.vercel.app/projects/lostlink">
   <meta property="og:image" content="https://rishi-chowdary-portfolio.vercel.app/og-image.png">
@@ -20,28 +20,25 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LostLink — Case Study | Rishi Chowdary">
-  <meta name="twitter:description" content="A campus lost-and-found platform where students report missing belongings with photos and location coordinates, browse reports and contact finders privately.">
+  <meta name="twitter:description" content="A campus lost-and-found platform where students can report missing belongings, browse found items and contact each other.">
   <meta name="twitter:image" content="https://rishi-chowdary-portfolio.vercel.app/og-image.png">
 
   <link rel="icon" type="image/svg+xml" href="/icon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
 
-  <script src="/js/theme-init.js"></script>
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/base.css">
-  <link rel="stylesheet" href="/styles/layout.css">
-  <link rel="stylesheet" href="/styles/components.css">
-  <link rel="stylesheet" href="/styles/case-study.css">
+  <script>(function(){var t="light";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s;else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js-enabled");})();</script>
+  <link rel="stylesheet" href="/styles/bundle.css">
+  <link rel="stylesheet" href="/styles/case-study.min.css">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"LostLink","description":"A campus lost-and-found platform where students report missing belongings with photos and location coordinates, browse reports and contact finders privately.","url":"https://rishi-chowdary-portfolio.vercel.app/projects/lostlink","author":{"@type":"Person","name":"Pusuluri Rishi Chowdary","url":"https://rishi-chowdary-portfolio.vercel.app"},"codeRepository":"https://github.com/rishi-chowdary/Lost-Link"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"LostLink","description":"A campus lost-and-found platform where students can report missing belongings, browse found items and contact each other.","url":"https://rishi-chowdary-portfolio.vercel.app/projects/lostlink","author":{"@type":"Person","name":"Pusuluri Rishi Chowdary","url":"https://rishi-chowdary-portfolio.vercel.app"},"codeRepository":"https://github.com/rishi-chowdary/Lost-Link"}</script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-mark" href="/" aria-label="Rishi Chowdary — Home">RC<span class="accent-dot">.</span></a>
+      <a class="brand-mark" href="/" aria-label="RC. Rishi Chowdary home">RC<span class="accent-dot">.</span></a>
 
       <nav class="nav-links" aria-label="Primary">
         <a href="/projects" aria-current="page">Projects</a>
@@ -80,6 +77,7 @@
     </div>
     <div class="mobile-drawer-footer">
       <a class="btn btn-primary" href="/resume">View resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+      <a class="btn btn-secondary" href="/assets/resume/Rishi-Chowdary-Resume.pdf" download="Rishi-Chowdary-Resume.pdf">Download resume PDF</a>
       <button id="mobile-menu-close" class="btn btn-secondary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> Close menu</button>
     </div>
   </div>
@@ -98,10 +96,10 @@
           <span class="category-label">Full-Stack Web Development</span>
           <span class="year-label">2026</span>
         </div>
-        <h1 class="case-title">LostLink<span class="accent-dot">.</span></h1>
-        <p class="case-intro">A campus lost-and-found platform where students report missing belongings with photos and location coordinates, browse reports and contact finders privately.</p>
+        <h1 class="case-title">LostLink</h1>
+        <p class="case-intro">A campus lost-and-found platform where students can report missing belongings, browse found items and contact each other.</p>
 
-        <div class="action-links" style="margin-top: var(--space-6);">
+        <div class="action-links" style="margin-top: var(--space-5);">
           <a class="btn btn-primary" href="https://lost-link-kappa.vercel.app/lostlink/index.html" target="_blank" rel="noopener noreferrer">Live deployment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
           <a class="btn btn-secondary" href="https://github.com/rishi-chowdary/Lost-Link" target="_blank" rel="noopener noreferrer">View source on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
         </div>
@@ -124,33 +122,33 @@
 
       
     <div class="wide-media case-media-stage">
-      <button type="button" class="media-trigger" data-lightbox-src="/assets/projects/lostlink-report-1280.webp" data-lightbox-alt="LostLink lost item reporting form with category selection, detailed description, date, location and optional photo upload." data-lightbox-caption="Live LostLink item reporting form (`postlost.html`) capturing category, location, optional GPS coordinates and photos." aria-label="Enlarge LostLink screenshot: LostLink lost item reporting form with category selection, detailed description, date, location and optional photo upload.">
+      <button type="button" class="media-trigger" data-lightbox-src="/assets/projects/lostlink-report-1280.webp" data-lightbox-alt="LostLink lost item reporting form showing item name, category, description, date, location and photo upload fields." data-lightbox-caption="Live lost-item reporting workflow (postlost.html) with category, location, optional coordinates and photo upload." aria-label="Enlarge LostLink screenshot: LostLink lost item reporting form showing item name, category, description, date, location and photo upload fields.">
     <span class="media-frame">
       <picture>
-    <source type="image/avif" srcset="/assets/projects/lostlink-report-720.avif 720w, /assets/projects/lostlink-report-1280.avif 1280w" sizes="(max-width: 1120px) 92vw, 1080px">
-    <source type="image/webp" srcset="/assets/projects/lostlink-report-720.webp 720w, /assets/projects/lostlink-report-1280.webp 1280w" sizes="(max-width: 1120px) 92vw, 1080px">
-    <img src="/assets/projects/lostlink-report-1280.webp" width="1280" height="800" alt="LostLink lost item reporting form with category selection, detailed description, date, location and optional photo upload." loading="lazy" decoding="async">
+    <source type="image/avif" srcset="/assets/projects/lostlink-report-720.avif 720w, /assets/projects/lostlink-report-1280.avif 1280w" sizes="(max-width: 1120px) 92vw, 1060px">
+    <source type="image/webp" srcset="/assets/projects/lostlink-report-720.webp 720w, /assets/projects/lostlink-report-1280.webp 1280w" sizes="(max-width: 1120px) 92vw, 1060px">
+    <img src="/assets/projects/lostlink-report-1280.webp" width="1280" height="800" alt="LostLink lost item reporting form showing item name, category, description, date, location and photo upload fields." loading="lazy" decoding="async">
   </picture>
       <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="M9 21H3v-6"/><path d="m3 21 7-7"/></svg> Enlarge</span>
     </span>
   </button>
-      <p class="case-media-caption">Live LostLink item reporting form (`postlost.html`) capturing category, location, optional GPS coordinates and photos.</p>
+      <p class="case-media-caption">Live lost-item reporting workflow (postlost.html) with category, location, optional coordinates and photo upload.</p>
     </div>
       
     <div class="wide-media case-gallery-grid">
       
         <figure>
-          <button type="button" class="media-trigger" data-lightbox-src="/assets/projects/lostlink-home-1280.webp" data-lightbox-alt="LostLink landing interface highlighting item cards and reporting actions." data-lightbox-caption="LostLink live Vercel entry page and sample item card." aria-label="Enlarge LostLink preview: LostLink landing interface highlighting item cards and reporting actions.">
+          <button type="button" class="media-trigger" data-lightbox-src="/assets/projects/lostlink-home-1280.webp" data-lightbox-alt="LostLink landing page highlighting item reporting and found item previews." data-lightbox-caption="LostLink entry page and sample item card preview." aria-label="Enlarge LostLink preview: LostLink landing page highlighting item reporting and found item previews.">
     <span class="media-frame">
       <picture>
     <source type="image/avif" srcset="/assets/projects/lostlink-home-720.avif 720w, /assets/projects/lostlink-home-1280.avif 1280w" sizes="(max-width: 767px) 92vw, 520px">
     <source type="image/webp" srcset="/assets/projects/lostlink-home-720.webp 720w, /assets/projects/lostlink-home-1280.webp 1280w" sizes="(max-width: 767px) 92vw, 520px">
-    <img src="/assets/projects/lostlink-home-1280.webp" width="1280" height="800" alt="LostLink landing interface highlighting item cards and reporting actions." loading="lazy" decoding="async">
+    <img src="/assets/projects/lostlink-home-1280.webp" width="1280" height="800" alt="LostLink landing page highlighting item reporting and found item previews." loading="lazy" decoding="async">
   </picture>
       <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="M9 21H3v-6"/><path d="m3 21 7-7"/></svg> Enlarge</span>
     </span>
   </button>
-          <figcaption class="case-media-caption">LostLink live Vercel entry page and sample item card.</figcaption>
+          <figcaption class="case-media-caption">LostLink entry page and sample item card preview.</figcaption>
         </figure>
     </div>
     </div>
@@ -161,48 +159,46 @@
       <div class="reading-container">
         <section class="case-section">
           <h2>Overview</h2>
-          <p>LostLink helps students report lost or found belongings across campus without relying on scattered group chat messages. Note the two distinct versions: the original backend was built with Java Servlets, JDBC and MySQL packaged for Apache Tomcat 9, while the live static Vercel deployment runs HTML5/JavaScript directly against Supabase.</p>
+          <p>LostLink gives university students a single place to report lost or found belongings with photographs and location details instead of losing notices inside busy chat groups. The project has two distinct versions: an initial Java Servlets, JDBC and MySQL backend packaged for Apache Tomcat 9, and the current static HTML/JavaScript + Supabase deployment.</p>
         </section>
 
         <section class="case-section">
-          <h2>Problem &amp; motivation</h2>
-          <p>Short text posts about a missing phone, ID card or backpack rarely contain enough detail to verify ownership, and contacting a stranger across campus often exposes personal phone numbers prematurely.</p>
+          <h2>Problem</h2>
+          <p>Short text posts like &#39;lost black bag&#39; rarely help students distinguish similar belongings, and posting phone numbers publicly creates unnecessary privacy friction.</p>
         </section>
 
         <section class="case-section">
-          <h2>My role &amp; responsibilities</h2>
-          <p>I designed the relational schema (`profiles`, `lost_items`, `found_items`, `complaints`, `messages`), implemented authentication and photo uploads, and built the client-side encrypted messaging layer.</p>
+          <h2>My contribution</h2>
+          <p>I designed the relational tables (<code>profiles</code>, <code>lost_items</code>, <code>found_items</code>, <code>complaints</code>, <code>messages</code>), implemented the reporting and browsing pages, and connected real-time Supabase messaging.</p>
         </section>
 
         
         <section class="case-section">
           <h2>Architecture</h2>
           <div class="diagram-panel wide-media">
-      <svg class="arch-svg" viewBox="0 0 920 330" role="img" aria-label="LostLink dual architecture comparison: Version 1 Java Servlets, JDBC, MySQL on Tomcat 9 versus Version 2 Static Client with Supabase Auth, Postgres, Storage and AES-GCM-256 client messaging." xmlns="http://www.w3.org/2000/svg">
-        <rect width="920" height="330" rx="12" fill="var(--diagram-surface)"/>
-        <text x="28" y="34" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="12">LostLink · Two Verified Architecture Generations</text>
+      <svg class="arch-svg" viewBox="0 0 920 320" role="img" aria-label="LostLink two architectures: V1 Java Servlets, JDBC and MySQL on Tomcat 9 versus V2 HTML/JavaScript client with Supabase Auth, Postgres, Storage and Realtime." xmlns="http://www.w3.org/2000/svg">
+        <rect width="920" height="320" rx="12" fill="var(--diagram-surface)"/>
+        <text x="28" y="34" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="12">LostLink · Two Architecture Editions</text>
 
-        <!-- V1 -->
-        <rect x="28" y="56" width="864" height="106" rx="8" fill="var(--diagram-node)" stroke="var(--border-strong)" stroke-width="1.4"/>
-        <text x="48" y="84" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11.5">V1 · Classic Java Backend (Local / Apache Tomcat 9 WAR)</text>
-        <text x="48" y="112" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">Fetch API Frontend → Java Servlets → JDBC Prepared Statements → MySQL Schema</text>
-        <text x="48" y="138" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="13">Session authentication, multipart image upload, GPS coordinates and JSON endpoints.</text>
+        <rect x="28" y="56" width="864" height="104" rx="8" fill="var(--diagram-node)" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <text x="48" y="84" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11.5">Edition 1 · Java Backend (Apache Tomcat 9 WAR)</text>
+        <text x="48" y="112" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">Fetch API Frontend → Java Servlets → JDBC Queries → MySQL Schema</text>
+        <text x="48" y="138" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="13">Session authentication, multipart photo uploads, GPS coordinates and JSON endpoints.</text>
 
-        <!-- V2 -->
-        <rect x="28" y="186" width="864" height="114" rx="8" fill="var(--diagram-accent-bg)" stroke="var(--accent)" stroke-width="1.4"/>
-        <text x="48" y="214" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5">V2 · Live Vercel Deployment (Static Client + Serverless Supabase)</text>
-        <text x="48" y="242" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">HTML5 / Vanilla JS → Supabase Auth, PostgreSQL &amp; Storage + Realtime Channels</text>
-        <text x="48" y="268" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="13">Web Crypto API (PBKDF2 + AES-GCM-256) encrypts direct messages before writing ciphertext to Postgres.</text>
+        <rect x="28" y="184" width="864" height="108" rx="8" fill="var(--diagram-accent-bg)" stroke="var(--accent)" stroke-width="1.4"/>
+        <text x="48" y="212" fill="var(--accent)" font-family="var(--font-mono)" font-size="11.5">Edition 2 · Live Vercel Deployment (Static Client + Serverless Supabase)</text>
+        <text x="48" y="240" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="16" font-weight="600">HTML5 / Vanilla JS → Supabase Auth, PostgreSQL, Storage &amp; Realtime</text>
+        <text x="48" y="266" fill="var(--text-secondary)" font-family="var(--font-sans)" font-size="13">Public lost/found forms, community browsing and live user-to-user chat updates.</text>
       </svg>
     </div>
         </section>
 
         <section class="case-section">
-          <h2>Key functionality</h2>
+          <h2>How it works</h2>
           <ul>
-            <li>Structured lost and found item reports capturing category, colour, dimensions, date, location, optional latitude/longitude coordinates and uploaded photographs.</li>
-            <li>Community item feed and filtering across lost and found submissions, plus administrative moderation and complaint handling.</li>
-            <li>Direct in-app messaging backed by Supabase Realtime presence, typing indicators, read receipts and browser-side Web Crypto encryption (`PBKDF2` + `AES-GCM-256`).</li>
+            <li>Structured lost and found item forms capturing category, colour, dimensions, date, location, optional coordinates and item photos.</li>
+            <li>Community feed and item lookup alongside user dashboards and complaint submission.</li>
+            <li>In-app direct messaging with live delivery, typing indicators and read receipts via Supabase Realtime.</li>
           </ul>
         </section>
 
@@ -210,62 +206,36 @@
         <section class="case-section">
           <h2>Technical decisions</h2>
           <ul>
-            <li>Clearly separated the Tomcat 9 Java Servlets architecture (demonstrating JDBC and relational MySQL engineering) from the serverless Vercel + Supabase edition (allowing zero-cost static hosting without an always-on servlet container).</li>
-            <li>Added client-side `AES-GCM-256` encryption in `lostlink/js/crypto.js` so message payloads stored in Postgres hold ciphertext rather than plaintext.</li>
+            <li>Kept a clear separation between the Java Servlets/Tomcat 9 architecture and the static Vercel + Supabase client deployment so the project could run publicly without maintaining a hosted servlet server.</li>
+            <li>Added photo and location fields early in the schema so finders and owners could verify visual details before messaging.</li>
           </ul>
         </section>
 
         <section class="case-section">
-          <h2>Engineering challenges &amp; solutions</h2>
-          <p>Challenge: Early inbox reloads triggered double notifications and slow key derivation during rendering of conversation previews.</p>
-          <p>Solution: Cached derived `CryptoKey` instances per conversation pair in memory, decrypted sidebar previews in parallel and separated historical unread badges from real-time Supabase `INSERT` notifications.</p>
+          <h2>Challenges &amp; solutions</h2>
+          <p>Initial inbox loads triggered duplicate unread notifications when re-reading older message rows.</p>
+          <p>I separated historical unread counts on conversation threads from live <code>INSERT</code> listeners so notifications only fire for newly arriving messages.</p>
         </section>
 
         
-        <section class="case-section">
-          <h2>Implementation detail</h2>
-          <div class="code-panel">
-            <div class="code-panel-head">Client-side Web Crypto Key Derivation (`lostlink/js/crypto.js`)</div>
-            <pre><code>async function _deriveKey(uid1, uid2) {
-  const [a, b] = [uid1, uid2].sort();
-  const cacheKey = `${a}|${b}`;
-  if (_keyCache.has(cacheKey)) return _keyCache.get(cacheKey);
-
-  const raw = await crypto.subtle.importKey(
-    &#39;raw&#39;,
-    new TextEncoder().encode(`LL_MSG_${a}_${b}`),
-    { name: &#39;PBKDF2&#39; },
-    false,
-    [&#39;deriveKey&#39;]
-  );
-  return crypto.subtle.deriveKey(
-    { name: &#39;PBKDF2&#39;, salt: _SALT, iterations: 10_000, hash: &#39;SHA-256&#39; },
-    raw,
-    { name: &#39;AES-GCM&#39;, length: 256 },
-    false,
-    [&#39;encrypt&#39;, &#39;decrypt&#39;]
-  );
-}</code></pre>
-          </div>
-        </section>
 
         <section class="case-section">
-          <h2>Testing &amp; verification</h2>
-          <p>Verified live static routes on Vercel (`lost-link-kappa.vercel.app/lostlink/index.html` and `postlost.html`, HTTP 200) and relational table schemas in `supabase_schema.sql`.</p>
+          <h2>Testing</h2>
+          <p>I checked that the public reporting pages (<code>index.html</code>, <code>postlost.html</code>) loaded cleanly on Vercel and reviewed how the SQL schema represented lost and found items, user profiles and complaints.</p>
         </section>
 
         
         <section class="case-section">
           <h2>Known limitations</h2>
           <ul>
-            <li>The live Vercel URL hosts the static JavaScript + Supabase version, not the earlier Java Servlet/Tomcat `.war` runtime.</li>
-            <li>Client-side message key derivation uses deterministic user-ID material for convenience rather than asymmetric key exchange.</li>
+            <li>The live Vercel URL serves the static JavaScript + Supabase edition, not the earlier Java Servlet and MySQL runtime.</li>
+            <li>The community feed and messaging pages require creating an account before browsing live student posts.</li>
           </ul>
         </section>
 
         <section class="case-section">
           <h2>What I learned</h2>
-          <p>Migrating a project across architectures clarifies which guarantees live in the database schema versus the transport layer, and keeping product messaging lightweight lowers friction for campus users.</p>
+          <p>Rebuilding the same schema across Java Servlets and Supabase showed clearly how much backend boilerplate changes when moving from manual JDBC queries to a hosted Postgres platform.</p>
         </section>
 
         <section class="case-section">

@@ -10,6 +10,17 @@ export function escapeHtml(str) {
     .replaceAll("'", "&#39;");
 }
 
+/**
+ * Safely render inline technical terms marked with single backticks into semantic <code> elements
+ * after full HTML escaping so zero literal backticks or unsanitized HTML ever render.
+ */
+export function renderRichText(str) {
+  const escaped = escapeHtml(str);
+  return escaped.replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+const inlineThemeInit = `<script>(function(){var t="light";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s;else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js-enabled");})();</script>`;
+
 export function renderLayout({
   title,
   description,
@@ -39,7 +50,7 @@ export function renderLayout({
     alternateName: site.displayName,
     jobTitle: site.title,
     url: site.siteUrl,
-    image: `${site.siteUrl}/assets/profile/rishi-portrait-820.webp`,
+    image: `${site.siteUrl}/assets/profile/rishi-portrait-740.webp`,
     email: `mailto:${site.email}`,
     address: {
       "@type": "PostalAddress",
@@ -85,11 +96,8 @@ export function renderLayout({
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
 
-  <script src="/js/theme-init.js"></script>
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/base.css">
-  <link rel="stylesheet" href="/styles/layout.css">
-  <link rel="stylesheet" href="/styles/components.css">
+  ${inlineThemeInit}
+  <link rel="stylesheet" href="/styles/bundle.css">
   ${extraStyles.map((href) => `<link rel="stylesheet" href="${href}">`).join("\n  ")}
 
   <script type="application/ld+json">${ldJson}</script>
@@ -99,7 +107,7 @@ export function renderLayout({
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-mark" href="/" aria-label="Rishi Chowdary — Home">RC<span class="accent-dot">.</span></a>
+      <a class="brand-mark" href="/" aria-label="RC. Rishi Chowdary home">RC<span class="accent-dot">.</span></a>
 
       <nav class="nav-links" aria-label="Primary">
         ${navItems
@@ -137,6 +145,7 @@ export function renderLayout({
     </div>
     <div class="mobile-drawer-footer">
       <a class="btn btn-primary" href="/resume">View resume ${icons.arrowUpRight}</a>
+      <a class="btn btn-secondary" href="${site.resumePdfPath}" download="Rishi-Chowdary-Resume.pdf">Download resume PDF</a>
       <button id="mobile-menu-close" class="btn btn-secondary" type="button">${icons.close} Close menu</button>
     </div>
   </div>
@@ -176,4 +185,3 @@ export function renderLayout({
 </body>
 </html>`;
 }
-

@@ -18,7 +18,34 @@ function writePage(relativePath, html) {
   fs.writeFileSync(fullPath, html.trimEnd() + "\n", "utf8");
 }
 
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\s*([{}:;,])\s*/g, "$1")
+    .replace(/;}/g, "}")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function buildCssBundles() {
+  const coreFiles = [
+    "styles/tokens.css",
+    "styles/base.css",
+    "styles/layout.css",
+    "styles/components.css",
+  ];
+  const combinedCore = coreFiles
+    .map((f) => fs.readFileSync(path.join(ROOT, f), "utf8"))
+    .join("\n");
+  writePage("styles/bundle.css", minifyCss(combinedCore));
+
+  const caseStudyCss = fs.readFileSync(path.join(ROOT, "styles/case-study.css"), "utf8");
+  writePage("styles/case-study.min.css", minifyCss(caseStudyCss));
+}
+
 function build() {
+  buildCssBundles();
+
   const urls = ["/"];
 
   // Homepage
@@ -75,8 +102,7 @@ ${urls
 </urlset>`;
   writePage("sitemap.xml", sitemap);
 
-  console.log(`Built ${urls.length} static routes + 404.html, robots.txt, sitemap.xml`);
+  console.log(`Built ${urls.length} static routes + CSS bundles, 404.html, robots.txt, sitemap.xml`);
 }
 
 build();
-

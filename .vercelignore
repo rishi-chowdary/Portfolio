@@ -8,5 +8,6 @@ package.json
 package-lock.json
 playwright.config.mjs
 src/optimize-images.mjs
+src/build-resume-pdf.mjs
 src/check-html.mjs
 

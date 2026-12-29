@@ -9,7 +9,7 @@ import {
 } from "../data/projects.mjs";
 import { icons } from "./icons.mjs";
 import { renderGhostThumbnailSvg } from "./diagrams.mjs";
-import { escapeHtml } from "./layout.mjs";
+import { escapeHtml, renderRichText } from "./layout.mjs";
 
 export function renderPicture(media, sizes, eager = false) {
   const avifSet = media.widths.map((w) => `${media.base}-${w}.avif ${w}w`).join(", ");
@@ -30,7 +30,8 @@ export function renderTechList(items) {
 }
 
 export function renderInteractiveMedia(media, sizes, labelPrefix = "Enlarge screenshot") {
-  const fullSrc = `${media.base}-${media.widths[media.widths.length - 1]}.webp`;
+  const fullSrc =
+    media.lightboxFullSrc || `${media.base}-${media.widths[media.widths.length - 1]}.webp`;
   return `<button type="button" class="media-trigger" data-lightbox-src="${fullSrc}" data-lightbox-alt="${escapeHtml(media.alt)}" data-lightbox-caption="${escapeHtml(media.caption || media.alt)}" aria-label="${escapeHtml(labelPrefix)}: ${escapeHtml(media.alt)}">
     <span class="media-frame">
       ${renderPicture(media, sizes, false)}
@@ -68,13 +69,13 @@ export function renderHero() {
               <span>${escapeHtml(site.hero.locationLine)}</span>
             </span>
             <div class="hero-social-links">
-              <a class="social-text-link" href="${site.social.github}" target="_blank" rel="noopener noreferrer" aria-label="Rishi Chowdary on GitHub">
+              <a class="social-text-link" href="${site.social.github}" target="_blank" rel="noopener noreferrer">
                 ${icons.github}
-                <span>GitHub</span>
+                <span>GitHub<span class="sr-only"> (opens in new tab)</span></span>
               </a>
-              <a class="social-text-link" href="${site.social.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="Rishi Chowdary on LinkedIn">
+              <a class="social-text-link" href="${site.social.linkedin}" target="_blank" rel="noopener noreferrer">
                 ${icons.linkedin}
-                <span>LinkedIn</span>
+                <span>LinkedIn<span class="sr-only"> (opens in new tab)</span></span>
               </a>
             </div>
           </div>
@@ -84,9 +85,9 @@ export function renderHero() {
       <div class="hero-portrait-wrap">
         <div class="hero-portrait-frame">
           <picture>
-            <source type="image/avif" srcset="/assets/profile/rishi-portrait-410.avif 410w, /assets/profile/rishi-portrait-820.avif 820w" sizes="(max-width: 860px) 280px, 390px">
-            <source type="image/webp" srcset="/assets/profile/rishi-portrait-410.webp 410w, /assets/profile/rishi-portrait-820.webp 820w" sizes="(max-width: 860px) 280px, 390px">
-            <img src="/assets/profile/rishi-portrait-820.webp" width="820" height="1025" alt="Portrait of Pusuluri Rishi Chowdary" fetchpriority="high" decoding="sync">
+            <source type="image/avif" srcset="/assets/profile/rishi-portrait-370.avif 370w, /assets/profile/rishi-portrait-560.avif 560w, /assets/profile/rishi-portrait-740.avif 740w" sizes="(max-width: 860px) 280px, 370px">
+            <source type="image/webp" srcset="/assets/profile/rishi-portrait-370.webp 370w, /assets/profile/rishi-portrait-560.webp 560w, /assets/profile/rishi-portrait-740.webp 740w" sizes="(max-width: 860px) 280px, 370px">
+            <img src="/assets/profile/rishi-portrait-740.webp" width="740" height="925" alt="Portrait of Pusuluri Rishi Chowdary" fetchpriority="high" decoding="sync">
           </picture>
         </div>
       </div>
@@ -103,8 +104,8 @@ export function renderFeaturedProjects() {
     <div class="container">
       <div class="section-header">
         <div class="section-header-copy">
-          <h2 id="heading-projects" class="section-heading">Featured projects<span class="accent-dot">.</span></h2>
-          <p class="section-lead">A selection of applications and systems I've worked on, from document intelligence to real-time platforms.</p>
+          <h2 id="heading-projects" class="section-heading">Featured projects</h2>
+          <p class="section-lead">Selected systems covering offline document analysis, real-time tooling and campus services.</p>
         </div>
         <a class="text-link" href="/projects">
           <span>View all projects</span>
@@ -125,13 +126,13 @@ export function renderFeaturedProjects() {
           <p class="project-contribution">${escapeHtml(lead.contribution)}</p>
           ${renderTechList(lead.stack.slice(0, 6))}
           <div class="action-links">
-            <a class="text-link" href="${lead.route}">Read case study ${icons.arrowRight}</a>
+            <a class="text-link" href="${lead.route}">Case study ${icons.arrowRight}</a>
             <a class="text-link" href="${lead.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub ${icons.arrowUpRight}</a>
           </div>
         </div>
 
         <div class="featured-lead-visual">
-          ${renderInteractiveMedia(lead.media, "(max-width: 1040px) 92vw, 640px", `Enlarge ${lead.title} screenshot`)}
+          ${renderInteractiveMedia(lead.media, "(max-width: 1040px) 92vw, 620px", `Enlarge ${lead.title} screenshot`)}
         </div>
       </article>
 
@@ -162,9 +163,9 @@ export function renderFeaturedProjects() {
               <p class="project-contribution">${escapeHtml(project.contribution)}</p>
               ${renderTechList(project.stack.slice(0, 6))}
               <div class="action-links">
-                <a class="text-link" href="${project.route}">Read case study ${icons.arrowRight}</a>
+                <a class="text-link" href="${project.route}">Case study ${icons.arrowRight}</a>
                 ${project.repoUrl ? `<a class="text-link" href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub ${icons.arrowUpRight}</a>` : ""}
-                ${project.liveUrl ? `<a class="text-link" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">Live site ${icons.arrowUpRight}</a>` : ""}
+                ${project.liveUrl ? `<a class="text-link" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">Live demo ${icons.arrowUpRight}</a>` : ""}
               </div>
             </article>`;
           })
@@ -180,8 +181,8 @@ export function renderClientWork() {
     <div class="container">
       <div class="section-header">
         <div class="section-header-copy">
-          <h2 id="heading-client-work" class="section-heading">Client work<span class="accent-dot">.</span></h2>
-          <p class="section-lead">Websites and applications I've developed for businesses in automotive retail, events, gifting and other industries.</p>
+          <h2 id="heading-client-work" class="section-heading">Client work</h2>
+          <p class="section-lead">Commercial websites built for businesses in automotive retail, events and custom gifting.</p>
         </div>
         <a class="text-link" href="/projects?filter=clients">
           <span>All commercial work</span>
@@ -195,18 +196,15 @@ export function renderClientWork() {
             (client) => `
           <article class="client-card" data-reveal>
             <a class="media-link" href="${client.route}" aria-label="Read ${escapeHtml(client.title)} case study">
-              <span class="media-frame">
+              <span class="media-frame media-frame--scale">
                 ${renderPicture(client.media, "(max-width: 680px) 92vw, (max-width: 1040px) 45vw, 370px", false)}
               </span>
             </a>
-            <div class="project-meta-row">
-              <span class="category-label">${escapeHtml(client.industry)}</span>
-            </div>
+            <span class="category-label">${escapeHtml(client.industry)}</span>
             <h3 class="client-title">
               <a href="${client.route}">${escapeHtml(client.title)}</a>
             </h3>
             <p class="project-summary">${escapeHtml(client.homeSummary)}</p>
-            <p class="client-responsibilities"><strong>Responsibilities:</strong> ${escapeHtml(client.responsibilities)}</p>
             ${renderTechList(client.stack.slice(0, 4))}
             <div class="action-links">
               <a class="text-link" href="${client.liveUrl}" target="_blank" rel="noopener noreferrer">Visit website ${icons.arrowUpRight}</a>
@@ -217,23 +215,17 @@ export function renderClientWork() {
           .join("\n")}
       </div>
 
-      <h3 class="sub-block-heading">Additional commercial &amp; client websites</h3>
+      <h3 class="sub-block-heading">Additional commercial websites</h3>
       <div class="editorial-rows">
         ${additionalClients
           .map(
             (item) => `
-          <article class="editorial-row" data-reveal>
-            <div class="editorial-row-main">
-              <div class="editorial-row-header">
-                <h4 class="editorial-row-title">${escapeHtml(item.title)}</h4>
-                <span class="category-label">${escapeHtml(item.category)}</span>
-              </div>
-              <p class="editorial-row-summary">${escapeHtml(item.summary)}</p>
-              <div class="editorial-row-meta">${renderTechList(item.stack)}</div>
-            </div>
-            <div class="editorial-row-actions">
-              <a class="text-link" href="${item.liveUrl}" target="_blank" rel="noopener noreferrer">Visit website ${icons.arrowUpRight}</a>
-              ${item.repoUrl ? `<a class="text-link" href="${item.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub ${icons.arrowUpRight}</a>` : ""}
+          <article class="compact-row" data-reveal>
+            <h4 class="compact-row-title">${escapeHtml(item.title)}</h4>
+            <p class="compact-row-summary">${escapeHtml(item.summary)}</p>
+            <span class="compact-row-tech">${escapeHtml(item.stack.join(" · "))}</span>
+            <div class="compact-row-actions">
+              <a class="text-link" href="${item.liveUrl}" target="_blank" rel="noopener noreferrer">Visit ${icons.arrowUpRight}</a>
             </div>
           </article>`
           )
@@ -246,31 +238,41 @@ export function renderClientWork() {
 export function renderExperience() {
   return `
   <section id="experience" class="page-section" aria-labelledby="heading-experience">
-    <div class="container editorial-split">
-      <div class="editorial-split-aside">
-        <h2 id="heading-experience" class="section-heading">Experience<span class="accent-dot">.</span></h2>
-        <p class="section-lead">Commercial freelance work alongside data analytics and visualization internships.</p>
-      </div>
-      <div class="editorial-split-body">
-        <div class="experience-list">
-          ${experience
-            .map(
-              (entry) => `
-            <article class="experience-item" data-reveal>
-              <div>
-                <div class="experience-org">${escapeHtml(entry.organization)}</div>
-                <div class="experience-dates">${escapeHtml(entry.type)} · ${escapeHtml(entry.dates)}</div>
-              </div>
-              <div>
-                <h3 class="experience-role">${escapeHtml(entry.role)}</h3>
-                <ul class="experience-bullets">
-                  ${entry.highlights.map((bullet) => `<li>${escapeHtml(bullet)}</li>`).join("")}
-                </ul>
-              </div>
-            </article>`
-            )
-            .join("\n")}
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header-copy">
+          <h2 id="heading-experience" class="section-heading">Experience</h2>
         </div>
+      </div>
+
+      <div class="experience-list">
+        ${experience
+          .map(
+            (entry) => `
+          <article class="experience-item" data-reveal>
+            <div>
+              <div class="experience-org">${escapeHtml(entry.organization)}</div>
+              <div class="experience-type">${escapeHtml(entry.type)}</div>
+            </div>
+            <div class="experience-roles">
+              ${entry.roles
+                .map(
+                  (role) => `
+                <div>
+                  <div class="experience-role-head">
+                    <h3 class="experience-role">${escapeHtml(role.title)}</h3>
+                    <span class="experience-dates">${escapeHtml(role.dates)}</span>
+                  </div>
+                  <ul class="experience-bullets">
+                    ${role.highlights.map((bullet) => `<li>${escapeHtml(bullet)}</li>`).join("")}
+                  </ul>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </article>`
+          )
+          .join("\n")}
       </div>
     </div>
   </section>`;
@@ -282,8 +284,8 @@ export function renderCurrentlyBuilding() {
     <div class="container">
       <div class="section-header">
         <div class="section-header-copy">
-          <h2 id="heading-building" class="section-heading">Currently building<span class="accent-dot">.</span></h2>
-          <p class="section-lead">Two products I'm actively developing and learning from.</p>
+          <h2 id="heading-building" class="section-heading">Currently building</h2>
+          <p class="section-lead">Two products in active development.</p>
         </div>
       </div>
 
@@ -297,18 +299,9 @@ export function renderCurrentlyBuilding() {
               <span class="building-status"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(product.status)}</span>
             </div>
             <h3 class="project-title">${escapeHtml(product.title)}</h3>
-            <p class="project-summary">${escapeHtml(product.problem)}</p>
-            <div>
-              <h4 class="building-subhead">Current implementation</h4>
-              <ul class="building-list">
-                ${product.implemented.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}
-              </ul>
-            </div>
-            <div>
-              <h4 class="building-subhead">Next milestone (planned)</h4>
-              <p class="building-next">${escapeHtml(product.nextMilestone)}</p>
-            </div>
-            ${renderTechList(product.stack.slice(0, 6))}
+            <p class="project-summary">${escapeHtml(product.description)}</p>
+            <p class="building-focus"><strong>Current focus:</strong> ${escapeHtml(product.focus)}</p>
+            ${renderTechList(product.stack.slice(0, 5))}
           </article>`
           )
           .join("\n")}
@@ -319,34 +312,26 @@ export function renderCurrentlyBuilding() {
 
 export function renderMoreEngineering() {
   return `
-  <section id="more-projects" class="page-section" aria-labelledby="heading-more-projects">
+  <section id="more-projects" class="page-section page-section--compact" aria-labelledby="heading-more-projects">
     <div class="container">
       <div class="section-header">
         <div class="section-header-copy">
-          <h2 id="heading-more-projects" class="section-heading">More engineering projects<span class="accent-dot">.</span></h2>
-          <p class="section-lead">Focused systems covering Android diagnostics, real-time task boards and lead workflows.</p>
+          <h2 id="heading-more-projects" class="section-heading">More engineering projects</h2>
         </div>
-        <a class="text-link" href="/projects">Browse archive ${icons.arrowRight}</a>
+        <a class="text-link" href="/projects">All projects ${icons.arrowRight}</a>
       </div>
 
       <div class="editorial-rows">
         ${additionalEngineering
           .map(
             (project) => `
-          <article class="editorial-row" data-reveal>
-            <div class="editorial-row-main">
-              <div class="editorial-row-header">
-                <h3 class="editorial-row-title"><a href="${project.route}">${escapeHtml(project.title)}</a></h3>
-                <span class="category-label">${escapeHtml(project.category)}</span>
-                <span class="year-label">${escapeHtml(project.year)}</span>
-              </div>
-              <p class="editorial-row-summary">${escapeHtml(project.homeSummary)}</p>
-              <div class="editorial-row-meta">${renderTechList(project.stack)}</div>
-            </div>
-            <div class="editorial-row-actions">
+          <article class="compact-row" data-reveal>
+            <h3 class="compact-row-title"><a href="${project.route}">${escapeHtml(project.title)}</a></h3>
+            <p class="compact-row-summary">${escapeHtml(project.homeSummary)}</p>
+            <span class="compact-row-tech">${escapeHtml(project.stack.slice(0, 4).join(" · "))}</span>
+            <div class="compact-row-actions">
               <a class="text-link" href="${project.route}">Case study ${icons.arrowRight}</a>
               ${project.repoUrl ? `<a class="text-link" href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub ${icons.arrowUpRight}</a>` : ""}
-              ${project.liveUrl ? `<a class="text-link" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">Live demo ${icons.arrowUpRight}</a>` : ""}
             </div>
           </article>`
           )
@@ -361,10 +346,10 @@ export function renderAbout() {
   <section id="about" class="page-section" aria-labelledby="heading-about">
     <div class="container editorial-split">
       <div class="editorial-split-aside">
-        <h2 id="heading-about" class="section-heading">${escapeHtml(site.about.heading)}<span class="accent-dot">.</span></h2>
+        <h2 id="heading-about" class="section-heading">${escapeHtml(site.about.heading)}</h2>
       </div>
       <div class="editorial-split-body about-copy" data-reveal>
-        ${site.about.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n        ")}
+        ${site.about.paragraphs.map((p) => `<p>${renderRichText(p)}</p>`).join("\n        ")}
       </div>
     </div>
   </section>`;
@@ -372,18 +357,17 @@ export function renderAbout() {
 
 export function renderSkills() {
   return `
-  <section id="skills" class="page-section" aria-labelledby="heading-skills">
+  <section id="skills" class="page-section page-section--compact" aria-labelledby="heading-skills">
     <div class="container editorial-split">
       <div class="editorial-split-aside">
-        <h2 id="heading-skills" class="section-heading">Technical skills<span class="accent-dot">.</span></h2>
-        <p class="section-lead">Technologies used across coursework, production websites and backend systems.</p>
+        <h2 id="heading-skills" class="section-heading">Technical skills</h2>
       </div>
       <div class="editorial-split-body">
-        <div class="skills-table">
+        <div class="skills-grid">
           ${site.skills
             .map(
               (row) => `
-            <div class="skill-row" data-reveal>
+            <div class="skill-cell" data-reveal>
               <div class="skill-category">${escapeHtml(row.category)}</div>
               <div class="skill-items">${escapeHtml(row.items.join(" · "))}</div>
             </div>`
@@ -398,10 +382,10 @@ export function renderSkills() {
 export function renderEducation() {
   const ed = site.education;
   return `
-  <section id="education" class="page-section" aria-labelledby="heading-education">
+  <section id="education" class="page-section page-section--compact" aria-labelledby="heading-education">
     <div class="container editorial-split">
       <div class="editorial-split-aside">
-        <h2 id="heading-education" class="section-heading">Education<span class="accent-dot">.</span></h2>
+        <h2 id="heading-education" class="section-heading">Education</h2>
       </div>
       <div class="editorial-split-body education-card" data-reveal>
         <div>
@@ -413,10 +397,7 @@ export function renderEducation() {
           <span>${escapeHtml(ed.graduation)}</span>
           <span>CGPA: ${escapeHtml(ed.cgpa)}</span>
         </div>
-        <div>
-          <p class="coursework-label">Relevant coursework</p>
-          <p class="coursework-list">${escapeHtml(ed.coursework.join(" · "))}</p>
-        </div>
+        <p class="coursework-list"><strong>Coursework:</strong> ${escapeHtml(ed.coursework.join(" · "))}</p>
       </div>
     </div>
   </section>`;
@@ -425,12 +406,11 @@ export function renderEducation() {
 export function renderNotesSection(notes) {
   if (!notes || notes.length === 0) return "";
   return `
-  <section id="notes" class="page-section" aria-labelledby="heading-notes">
+  <section id="notes" class="page-section page-section--compact" aria-labelledby="heading-notes">
     <div class="container">
       <div class="section-header">
         <div class="section-header-copy">
-          <h2 id="heading-notes" class="section-heading">Engineering notes<span class="accent-dot">.</span></h2>
-          <p class="section-lead">Write-ups on architecture trade-offs, local NLP retrieval and client engineering.</p>
+          <h2 id="heading-notes" class="section-heading">Engineering notes</h2>
         </div>
         <a class="text-link" href="/notes">All notes ${icons.arrowRight}</a>
       </div>
@@ -438,16 +418,12 @@ export function renderNotesSection(notes) {
         ${notes
           .map(
             (note) => `
-          <article class="editorial-row">
-            <div class="editorial-row-main">
-              <div class="editorial-row-header">
-                <h3 class="editorial-row-title"><a href="/notes/${escapeHtml(note.slug)}">${escapeHtml(note.title)}</a></h3>
-                <span class="year-label">${escapeHtml(note.date)} · ${escapeHtml(note.readingTime)}</span>
-              </div>
-              <p class="editorial-row-summary">${escapeHtml(note.intro)}</p>
-            </div>
-            <div class="editorial-row-actions">
-              <a class="text-link" href="/notes/${escapeHtml(note.slug)}">Read note ${icons.arrowRight}</a>
+          <article class="compact-row">
+            <h3 class="compact-row-title"><a href="/notes/${escapeHtml(note.slug)}">${escapeHtml(note.title)}</a></h3>
+            <p class="compact-row-summary">${escapeHtml(note.intro)}</p>
+            <span class="compact-row-tech">${escapeHtml(note.date)} · ${escapeHtml(note.readingTime)}</span>
+            <div class="compact-row-actions">
+              <a class="text-link" href="/notes/${escapeHtml(note.slug)}">Read ${icons.arrowRight}</a>
             </div>
           </article>`
           )
@@ -459,10 +435,10 @@ export function renderNotesSection(notes) {
 
 export function renderContact() {
   return `
-  <section id="contact" class="page-section" aria-labelledby="heading-contact">
+  <section id="contact" class="page-section page-section--compact" aria-labelledby="heading-contact">
     <div class="container editorial-split">
       <div class="editorial-split-aside">
-        <h2 id="heading-contact" class="section-heading">${escapeHtml(site.contact.heading)}<span class="accent-dot">.</span></h2>
+        <h2 id="heading-contact" class="section-heading">${escapeHtml(site.contact.heading)}</h2>
       </div>
       <div class="editorial-split-body contact-body" data-reveal>
         <p>${escapeHtml(site.contact.intro)}</p>
@@ -476,13 +452,12 @@ export function renderContact() {
         </div>
         <p id="copy-email-status" class="copy-status" role="status" aria-live="polite"></p>
         <div class="action-links">
-          <a class="text-link" href="${site.social.github}" target="_blank" rel="noopener noreferrer">GitHub ${icons.arrowUpRight}</a>
+          <a class="text-link" href="mailto:${escapeHtml(site.email)}">Email me ${icons.arrowUpRight}</a>
           <a class="text-link" href="${site.social.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ${icons.arrowUpRight}</a>
-          <a class="text-link" href="/resume">Resume ${icons.arrowUpRight}</a>
-          <a class="text-link" href="#top">Back to top ${icons.arrowUp}</a>
+          <a class="text-link" href="${site.social.github}" target="_blank" rel="noopener noreferrer">GitHub ${icons.arrowUpRight}</a>
+          <a class="text-link" href="${site.resumePdfPath}" download="Rishi-Chowdary-Resume.pdf">Download resume ${icons.arrowDown}</a>
         </div>
       </div>
     </div>
   </section>`;
 }
-

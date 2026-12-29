@@ -8,7 +8,7 @@ import {
   ideasAndResearch,
 } from "../data/projects.mjs";
 import { icons } from "../components/icons.mjs";
-import { escapeHtml, renderLayout } from "../components/layout.mjs";
+import { escapeHtml, renderLayout, renderRichText } from "../components/layout.mjs";
 import { renderTechList } from "../components/sections.mjs";
 
 const filters = [
@@ -33,8 +33,8 @@ export function renderProjectsArchivePage() {
   <section class="case-hero">
     <div class="container">
       <a class="back-link" href="/">${icons.arrowLeft} Back to homepage</a>
-      <h1 class="case-title">Project archive<span class="accent-dot">.</span></h1>
-      <p class="case-intro">Complete index of engineering applications, commercial websites, products in active development and early-stage research proposals.</p>
+      <h1 class="case-title">Project archive</h1>
+      <p class="case-intro">Engineering projects, commercial client websites, products in active development and early research proposals.</p>
 
       <div id="archive-filters" class="filter-bar" role="group" aria-label="Filter projects by category">
         ${filters
@@ -48,15 +48,15 @@ export function renderProjectsArchivePage() {
     </div>
   </section>
 
-  <div class="container" style="padding-bottom: var(--space-20);">
+  <div class="container" style="padding-bottom: var(--space-16);">
     <div id="archive-empty" class="empty-state" hidden>
       <p>No projects match the selected filter.</p>
       <button id="archive-reset-btn" type="button" class="btn btn-secondary">Reset filter</button>
     </div>
 
     <section class="page-section" data-archive-group="engineering" aria-labelledby="group-engineering" style="border-top: 0; padding-top: 0;">
-      <h2 id="group-engineering" class="section-heading">Engineering projects<span class="accent-dot">.</span></h2>
-      <div class="editorial-rows" style="margin-top: var(--space-6);">
+      <h2 id="group-engineering" class="section-heading">Engineering projects</h2>
+      <div class="editorial-rows" style="margin-top: var(--space-5);">
         ${engineeringAll
           .map(
             (p) => `
@@ -67,7 +67,7 @@ export function renderProjectsArchivePage() {
                 <span class="category-label">${escapeHtml(p.category)}</span>
                 <span class="year-label">${escapeHtml(p.year)}</span>
               </div>
-              <p class="editorial-row-summary">${escapeHtml(p.homeSummary)}</p>
+              <p class="editorial-row-summary">${renderRichText(p.homeSummary)}</p>
               <div class="editorial-row-meta">${renderTechList(p.stack)}</div>
             </div>
             <div class="editorial-row-actions">
@@ -82,8 +82,8 @@ export function renderProjectsArchivePage() {
     </section>
 
     <section class="page-section" data-archive-group="clients" aria-labelledby="group-clients">
-      <h2 id="group-clients" class="section-heading">Commercial work<span class="accent-dot">.</span></h2>
-      <div class="editorial-rows" style="margin-top: var(--space-6);">
+      <h2 id="group-clients" class="section-heading">Commercial work</h2>
+      <div class="editorial-rows" style="margin-top: var(--space-5);">
         ${clientsAll
           .map(
             (c) => `
@@ -91,10 +91,10 @@ export function renderProjectsArchivePage() {
             <div class="editorial-row-main">
               <div class="editorial-row-header">
                 <h3 class="editorial-row-title">${c.route ? `<a href="${c.route}">${escapeHtml(c.title)}</a>` : escapeHtml(c.title)}</h3>
-                <span class="category-label">${escapeHtml(c.industry || c.category)}</span>
-                <span class="year-label">${escapeHtml(c.year)}</span>
+                ${c.industry ? `<span class="category-label">${escapeHtml(c.industry)}</span>` : ""}
+                ${c.year ? `<span class="year-label">${escapeHtml(c.year)}</span>` : ""}
               </div>
-              <p class="editorial-row-summary">${escapeHtml(c.homeSummary || c.summary)}</p>
+              <p class="editorial-row-summary">${renderRichText(c.homeSummary || c.summary)}</p>
               <div class="editorial-row-meta">${renderTechList(c.stack)}</div>
             </div>
             <div class="editorial-row-actions">
@@ -109,8 +109,8 @@ export function renderProjectsArchivePage() {
     </section>
 
     <section class="page-section" data-archive-group="building" aria-labelledby="group-building">
-      <h2 id="group-building" class="section-heading">Currently building<span class="accent-dot">.</span></h2>
-      <div class="editorial-rows" style="margin-top: var(--space-6);">
+      <h2 id="group-building" class="section-heading">Currently building</h2>
+      <div class="editorial-rows" style="margin-top: var(--space-5);">
         ${currentlyBuilding
           .map(
             (b) => `
@@ -121,9 +121,9 @@ export function renderProjectsArchivePage() {
                 <span class="category-label">${escapeHtml(b.category)}</span>
                 <span class="building-status"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(b.status)}</span>
               </div>
-              <p class="editorial-row-summary">${escapeHtml(b.problem)}</p>
-              <p class="editorial-row-summary" style="margin-top: 6px;"><strong>Implemented:</strong> ${escapeHtml(b.implemented[0])}</p>
-              <p class="editorial-row-summary" style="margin-top: 4px;"><strong>Planned:</strong> ${escapeHtml(b.nextMilestone)}</p>
+              <p class="editorial-row-summary">${renderRichText(b.description)}</p>
+              <p class="editorial-row-summary" style="margin-top: 6px;"><strong>Current focus:</strong> ${renderRichText(b.focus)}</p>
+              <p class="editorial-row-summary" style="margin-top: 4px;"><strong>Planned next:</strong> ${renderRichText(b.planned)}</p>
               <div class="editorial-row-meta">${renderTechList(b.stack)}</div>
             </div>
           </article>`
@@ -133,9 +133,9 @@ export function renderProjectsArchivePage() {
     </section>
 
     <section class="page-section" data-archive-group="ideas" aria-labelledby="group-ideas">
-      <h2 id="group-ideas" class="section-heading">Ideas &amp; research<span class="accent-dot">.</span></h2>
-      <p class="section-lead">Early architectural specifications and research proposals—distinct from implemented software above.</p>
-      <div class="editorial-rows" style="margin-top: var(--space-6);">
+      <h2 id="group-ideas" class="section-heading">Ideas &amp; research</h2>
+      <p class="section-lead">Early specifications and proposals kept separate from shipped software.</p>
+      <div class="editorial-rows" style="margin-top: var(--space-5);">
         ${ideasAndResearch
           .map(
             (idea) => `
@@ -146,7 +146,7 @@ export function renderProjectsArchivePage() {
                 <span class="category-label">${escapeHtml(idea.category)}</span>
                 <span class="year-label">${escapeHtml(idea.status)}</span>
               </div>
-              <p class="editorial-row-summary">${escapeHtml(idea.summary)}</p>
+              <p class="editorial-row-summary">${renderRichText(idea.summary)}</p>
             </div>
           </article>`
           )
@@ -158,12 +158,11 @@ export function renderProjectsArchivePage() {
   return renderLayout({
     title: `Projects Archive | ${site.displayName}`,
     description:
-      "Complete index of engineering case studies, commercial client websites, products in development and research notes by Rishi Chowdary.",
+      "Engineering case studies, commercial client websites, products in development and research proposals by Rishi Chowdary.",
     canonicalPath: "/projects",
     activeNav: "projects",
-    extraStyles: ["/styles/case-study.css"],
+    extraStyles: ["/styles/case-study.min.css"],
     extraScripts: ["/js/projects-filter.js"],
     bodyContent,
   });
 }
-

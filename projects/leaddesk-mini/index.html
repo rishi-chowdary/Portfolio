@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>LeadDesk Mini — Case Study | Rishi Chowdary</title>
-  <meta name="description" content="A lead management application connecting a public enquiry form with a private JWT-protected administrative dashboard for searching, updating and exporting customer enquiries.">
+  <meta name="description" content="A lead management application connecting a public enquiry form with a JWT-protected admin dashboard for searching, updating and exporting customer leads.">
   <link rel="canonical" href="https://rishi-chowdary-portfolio.vercel.app/projects/leaddesk-mini">
   <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
 
   <meta property="og:title" content="LeadDesk Mini — Case Study | Rishi Chowdary">
-  <meta property="og:description" content="A lead management application connecting a public enquiry form with a private JWT-protected administrative dashboard for searching, updating and exporting customer enquiries.">
+  <meta property="og:description" content="A lead management application connecting a public enquiry form with a JWT-protected admin dashboard for searching, updating and exporting customer leads.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rishi-chowdary-portfolio.vercel.app/projects/leaddesk-mini">
   <meta property="og:image" content="https://rishi-chowdary-portfolio.vercel.app/og-image.png">
@@ -20,28 +20,25 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LeadDesk Mini — Case Study | Rishi Chowdary">
-  <meta name="twitter:description" content="A lead management application connecting a public enquiry form with a private JWT-protected administrative dashboard for searching, updating and exporting customer enquiries.">
+  <meta name="twitter:description" content="A lead management application connecting a public enquiry form with a JWT-protected admin dashboard for searching, updating and exporting customer leads.">
   <meta name="twitter:image" content="https://rishi-chowdary-portfolio.vercel.app/og-image.png">
 
   <link rel="icon" type="image/svg+xml" href="/icon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
 
-  <script src="/js/theme-init.js"></script>
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/base.css">
-  <link rel="stylesheet" href="/styles/layout.css">
-  <link rel="stylesheet" href="/styles/components.css">
-  <link rel="stylesheet" href="/styles/case-study.css">
+  <script>(function(){var t="light";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s;else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js-enabled");})();</script>
+  <link rel="stylesheet" href="/styles/bundle.css">
+  <link rel="stylesheet" href="/styles/case-study.min.css">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"LeadDesk Mini","description":"A lead management application connecting a public enquiry form with a private JWT-protected administrative dashboard for searching, updating and exporting customer enquiries.","url":"https://rishi-chowdary-portfolio.vercel.app/projects/leaddesk-mini","author":{"@type":"Person","name":"Pusuluri Rishi Chowdary","url":"https://rishi-chowdary-portfolio.vercel.app"},"codeRepository":"https://github.com/rishi-chowdary/LeadDesk-Mini-Auth"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"LeadDesk Mini","description":"A lead management application connecting a public enquiry form with a JWT-protected admin dashboard for searching, updating and exporting customer leads.","url":"https://rishi-chowdary-portfolio.vercel.app/projects/leaddesk-mini","author":{"@type":"Person","name":"Pusuluri Rishi Chowdary","url":"https://rishi-chowdary-portfolio.vercel.app"},"codeRepository":"https://github.com/rishi-chowdary/LeadDesk-Mini-Auth"}</script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-mark" href="/" aria-label="Rishi Chowdary — Home">RC<span class="accent-dot">.</span></a>
+      <a class="brand-mark" href="/" aria-label="RC. Rishi Chowdary home">RC<span class="accent-dot">.</span></a>
 
       <nav class="nav-links" aria-label="Primary">
         <a href="/projects" aria-current="page">Projects</a>
@@ -80,6 +77,7 @@
     </div>
     <div class="mobile-drawer-footer">
       <a class="btn btn-primary" href="/resume">View resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+      <a class="btn btn-secondary" href="/assets/resume/Rishi-Chowdary-Resume.pdf" download="Rishi-Chowdary-Resume.pdf">Download resume PDF</a>
       <button id="mobile-menu-close" class="btn btn-secondary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> Close menu</button>
     </div>
   </div>
@@ -98,10 +96,10 @@
           <span class="category-label">Business Software &amp; CRM</span>
           <span class="year-label">2026</span>
         </div>
-        <h1 class="case-title">LeadDesk Mini<span class="accent-dot">.</span></h1>
-        <p class="case-intro">A lead management application connecting a public enquiry form with a private JWT-protected administrative dashboard for searching, updating and exporting customer enquiries.</p>
+        <h1 class="case-title">LeadDesk Mini</h1>
+        <p class="case-intro">A lead management application connecting a public enquiry form with a JWT-protected admin dashboard for searching, updating and exporting customer leads.</p>
 
-        <div class="action-links" style="margin-top: var(--space-6);">
+        <div class="action-links" style="margin-top: var(--space-5);">
           <a class="btn btn-primary" href="https://lead-desk-mini-auth.vercel.app/" target="_blank" rel="noopener noreferrer">Live deployment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
           <a class="btn btn-secondary" href="https://github.com/rishi-chowdary/LeadDesk-Mini-Auth" target="_blank" rel="noopener noreferrer">View source on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
         </div>
@@ -124,17 +122,17 @@
 
       
     <div class="wide-media case-media-stage">
-      <button type="button" class="media-trigger" data-lightbox-src="/assets/projects/leaddesk-desktop-1280.webp" data-lightbox-alt="LeadDesk Mini public enquiry landing page and metrics overview." data-lightbox-caption="Public enquiry portal connected to the private admin lead dashboard." aria-label="Enlarge LeadDesk Mini screenshot: LeadDesk Mini public enquiry landing page and metrics overview.">
+      <button type="button" class="media-trigger" data-lightbox-src="/assets/projects/leaddesk-desktop-1280.webp" data-lightbox-alt="LeadDesk Mini enquiry portal and dashboard overview." data-lightbox-caption="Public enquiry form paired with a protected administrative lead dashboard." aria-label="Enlarge LeadDesk Mini screenshot: LeadDesk Mini enquiry portal and dashboard overview.">
     <span class="media-frame">
       <picture>
-    <source type="image/avif" srcset="/assets/projects/leaddesk-desktop-720.avif 720w, /assets/projects/leaddesk-desktop-1280.avif 1280w" sizes="(max-width: 1120px) 92vw, 1080px">
-    <source type="image/webp" srcset="/assets/projects/leaddesk-desktop-720.webp 720w, /assets/projects/leaddesk-desktop-1280.webp 1280w" sizes="(max-width: 1120px) 92vw, 1080px">
-    <img src="/assets/projects/leaddesk-desktop-1280.webp" width="1280" height="800" alt="LeadDesk Mini public enquiry landing page and metrics overview." loading="lazy" decoding="async">
+    <source type="image/avif" srcset="/assets/projects/leaddesk-desktop-720.avif 720w, /assets/projects/leaddesk-desktop-1280.avif 1280w" sizes="(max-width: 1120px) 92vw, 1060px">
+    <source type="image/webp" srcset="/assets/projects/leaddesk-desktop-720.webp 720w, /assets/projects/leaddesk-desktop-1280.webp 1280w" sizes="(max-width: 1120px) 92vw, 1060px">
+    <img src="/assets/projects/leaddesk-desktop-1280.webp" width="1280" height="800" alt="LeadDesk Mini enquiry portal and dashboard overview." loading="lazy" decoding="async">
   </picture>
       <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="M9 21H3v-6"/><path d="m3 21 7-7"/></svg> Enlarge</span>
     </span>
   </button>
-      <p class="case-media-caption">Public enquiry portal connected to the private admin lead dashboard.</p>
+      <p class="case-media-caption">Public enquiry form paired with a protected administrative lead dashboard.</p>
     </div>
       
     </div>
@@ -145,27 +143,27 @@
       <div class="reading-container">
         <section class="case-section">
           <h2>Overview</h2>
-          <p>LeadDesk Mini separates unauthenticated lead capture from authenticated administrative triage. Visitors submit validated enquiries without logging in, while staff sign in to search leads, transition statuses (`New`, `Contacted`, `Closed`) and export CSV reports.</p>
+          <p>LeadDesk Mini separates unauthenticated lead submission from private staff triage. Visitors submit validated enquiries on the landing page while administrators sign in to filter leads, update statuses (<code>New</code>, <code>Contacted</code>, <code>Closed</code>) and export CSV sheets.</p>
         </section>
 
         <section class="case-section">
-          <h2>Problem &amp; motivation</h2>
-          <p>Businesses need frictionless public enquiry capture without exposing customer contact records to unauthenticated reads or unvalidated spam submissions.</p>
+          <h2>Problem</h2>
+          <p>Enquiry forms need to be open to every visitor without exposing customer contact records to unauthorized reads or automated spam.</p>
         </section>
 
         <section class="case-section">
-          <h2>My role &amp; responsibilities</h2>
-          <p>I built the React Hook Form + Zod frontend, Express serverless API (`api/submit-lead.ts` and `server/app.ts`) with rate limiting and HTML escaping, and Supabase PostgreSQL schema.</p>
+          <h2>My contribution</h2>
+          <p>I built the React 19 + TypeScript UI, shared Zod schemas, rate-limited Express API (<code>server/app.ts</code> and <code>api/submit-lead.ts</code>) and Supabase schema.</p>
         </section>
 
         
 
         <section class="case-section">
-          <h2>Key functionality</h2>
+          <h2>How it works</h2>
           <ul>
-            <li>Dual-side Zod validation (client React Hook Form + server API) with rate limiting on `POST` submissions.</li>
-            <li>JWT-authenticated admin portal featuring instant search, status filtering, status mutation and one-click CSV export.</li>
-            <li>Graceful local-storage fallback demo mode when Supabase environment keys are not configured.</li>
+            <li>Client and server Zod validation with per-minute rate limiting and HTML entity escaping on lead submissions.</li>
+            <li>JWT-protected admin dashboard supporting live search, status filters, status updates and one-click CSV export.</li>
+            <li>Local demo-storage fallback when Supabase credentials are absent.</li>
           </ul>
         </section>
 
@@ -173,34 +171,34 @@
         <section class="case-section">
           <h2>Technical decisions</h2>
           <ul>
-            <li>Used shared Zod validation rules and server-side `he` entity escaping alongside Express rate limits rather than trusting client-side validation alone.</li>
+            <li>Shared Zod validation schemas across the React form and Express API rather than trusting client-side validation alone.</li>
           </ul>
         </section>
 
         <section class="case-section">
-          <h2>Engineering challenges &amp; solutions</h2>
-          <p>Challenge: Separating public `INSERT` permissions from protected `SELECT`/`UPDATE`/`DELETE` operations across both Express routes and Vercel serverless functions.</p>
-          <p>Solution: Isolated public submission onto a dedicated rate-limited endpoint and enforced JWT verification middleware across administrative routes.</p>
+          <h2>Challenges &amp; solutions</h2>
+          <p>Public submission routes and private staff queries required distinct access boundaries across local Express and Vercel serverless functions.</p>
+          <p>Isolated public <code>POST</code> intake onto a rate-limited endpoint while guarding read, update and delete routes behind JWT verification.</p>
         </section>
 
         
 
         <section class="case-section">
-          <h2>Testing &amp; verification</h2>
-          <p>Verified production TypeScript build (`tsc -b &amp;&amp; vite build`) and live deployment at `lead-desk-mini-auth.vercel.app` (HTTP 200).</p>
+          <h2>Testing</h2>
+          <p>Checked TypeScript compilation (<code>tsc -b &amp;&amp; vite build</code>), form validation edge cases and the live Vercel deployment.</p>
         </section>
 
         
         <section class="case-section">
           <h2>Known limitations</h2>
           <ul>
-            <li>Single-admin authentication credential configuration intended for small-team evaluation rather than multi-tenant RBAC.</li>
+            <li>Uses a single-admin credential model suited for small-team demos rather than multi-tenant RBAC.</li>
           </ul>
         </section>
 
         <section class="case-section">
           <h2>What I learned</h2>
-          <p>Keeping public write paths isolated from private read/update endpoints makes rate limiting and validation straightforward.</p>
+          <p>Keeping public write paths isolated from protected read routes simplifies both rate limiting and server-side validation.</p>
         </section>
 
         <section class="case-section">

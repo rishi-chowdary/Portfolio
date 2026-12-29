@@ -27,21 +27,18 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
 
-  <script src="/js/theme-init.js"></script>
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/base.css">
-  <link rel="stylesheet" href="/styles/layout.css">
-  <link rel="stylesheet" href="/styles/components.css">
-  <link rel="stylesheet" href="/styles/case-study.css">
+  <script>(function(){var t="light";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s;else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";}catch(e){}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js-enabled");})();</script>
+  <link rel="stylesheet" href="/styles/bundle.css">
+  <link rel="stylesheet" href="/styles/case-study.min.css">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pusuluri Rishi Chowdary","alternateName":"Rishi Chowdary","jobTitle":"Full-Stack Software Engineer","url":"https://rishi-chowdary-portfolio.vercel.app","image":"https://rishi-chowdary-portfolio.vercel.app/assets/profile/rishi-portrait-820.webp","email":"mailto:rishi2006h@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Noida","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Maharishi University of Information Technology"},"sameAs":["https://github.com/rishi-chowdary","https://www.linkedin.com/in/rishi-chowdary2803/"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pusuluri Rishi Chowdary","alternateName":"Rishi Chowdary","jobTitle":"Full-Stack Software Engineer","url":"https://rishi-chowdary-portfolio.vercel.app","image":"https://rishi-chowdary-portfolio.vercel.app/assets/profile/rishi-portrait-740.webp","email":"mailto:rishi2006h@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Noida","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Maharishi University of Information Technology"},"sameAs":["https://github.com/rishi-chowdary","https://www.linkedin.com/in/rishi-chowdary2803/"]}</script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-mark" href="/" aria-label="Rishi Chowdary — Home">RC<span class="accent-dot">.</span></a>
+      <a class="brand-mark" href="/" aria-label="RC. Rishi Chowdary home">RC<span class="accent-dot">.</span></a>
 
       <nav class="nav-links" aria-label="Primary">
         <a href="/projects">Projects</a>
@@ -80,6 +77,7 @@
     </div>
     <div class="mobile-drawer-footer">
       <a class="btn btn-primary" href="/resume">View resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+      <a class="btn btn-secondary" href="/assets/resume/Rishi-Chowdary-Resume.pdf" download="Rishi-Chowdary-Resume.pdf">Download resume PDF</a>
       <button id="mobile-menu-close" class="btn btn-secondary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> Close menu</button>
     </div>
   </div>
@@ -88,13 +86,13 @@
 
   <main id="main-content">
     
-  <section class="case-hero" style="padding-block: var(--space-24);">
+  <section class="case-hero" style="padding-block: var(--space-18);">
     <div class="container">
       <div class="reading-container">
         <p class="category-label">404 · Page not found</p>
-        <h1 class="case-title" style="margin-top: var(--space-2);">This page doesn't exist<span class="accent-dot">.</span></h1>
-        <p class="case-intro">The link may have moved during the portfolio redesign. Browse the homepage or project archive instead.</p>
-        <div class="action-links" style="margin-top: var(--space-8);">
+        <h1 class="case-title" style="margin-top: var(--space-2);">This page doesn't exist</h1>
+        <p class="case-intro">The link may have moved during the portfolio update. Browse the homepage or project archive instead.</p>
+        <div class="action-links" style="margin-top: var(--space-6);">
           <a class="btn btn-primary" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Return home</a>
           <a class="btn btn-secondary" href="/projects">Browse projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
