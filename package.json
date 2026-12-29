@@ -1,0 +1,21 @@
+{
+  "name": "rishi-chowdary-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal software engineering portfolio for Pusuluri Rishi Chowdary",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "optimize:images": "node src/optimize-images.mjs",
+    "test": "npx playwright test",
+    "check": "node src/check-html.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@fontsource/ibm-plex-mono": "^5.2.8",
+    "geist": "^1.10.0",
+    "playwright": "^1.58.2",
+    "sharp": "^0.34.5"
+  }
+}
+
