@@ -1,247 +1,73 @@
-// Preloader
-window.addEventListener('load', () => {
-    const preloader = document.getElementById('preloader');
-    setTimeout(() => {
-        preloader.style.opacity = '0';
-        preloader.style.visibility = 'hidden';
-    }, 800);
+const projects = [
+  ['LostLink','Campus lost and found','I built a way for students to report lost or found items with photos and location details. The first version used Java Servlets, JDBC and MySQL. I later moved the backend to Supabase.','JavaScript, Supabase, Java, MySQL','Lost-Link','https://lost-link-kappa.vercel.app/lostlink/index.html'],
+  ['KanoonSaathi','Offline legal document analysis','I led architecture and natural language processing for a four-person team. The app breaks Indian contracts into clauses, flags potential risks and retrieves relevant statutory text. Documents stay on the user’s machine.','Python, NLP, retrieval-augmented generation','KanoonSaathi'],
+  ['TeamFlow','Team task management','I built a shared Kanban board where teammates can track tasks as they change in real time. The application verifies email addresses with one-time codes and limits actions by team role.','Node.js, Express, MongoDB, JavaScript','TeamFlow'],
+  ['LeadDesk Mini','Lead management','I connected a public enquiry form to a protected dashboard so administrators can review and manage incoming leads.','React, TypeScript, Express, Supabase, JWT','LeadDesk-Mini-Auth'],
+  ['Ghost Corp','Discord community management','I split the Discord bot, API and dashboard into three apps with shared database code. Socket.IO keeps the dashboard updated as events happen.','TypeScript, Express, Socket.IO, Next.js, MongoDB, Redis','Ghost-Corporation','https://ghost-corp.vercel.app/'],
+  ['DripTown','Online storefront','I built product browsing and category filters, integrated Razorpay checkout and added an admin interface so the store team can update the catalogue.','React, Node.js, Supabase, Razorpay','Drip-Town'],
+  ['Krisha Event Co','Event services and enquiries','I built a responsive site for browsing event services and sending enquiries. I used Next.js server components and API routes, with Supabase for authentication and storage.','Next.js, React, TypeScript, Supabase, Tailwind CSS',null,'https://krisha-delta.vercel.app/'],
+  ['Sonu Car Accessories','Automotive e-commerce','I built an accessories store with online payments and cash on delivery. The admin dashboard lets staff track stock and manage customer orders.','Product catalogue, checkout, order management',null,'https://sonucaraccessories.in/']
+];
+const $ = id => document.getElementById(id);
+const marks = [
+  '<path d="M26 32 38 20a12 12 0 0 1 17 17l-8 8a12 12 0 0 1-17 0M38 32 26 44A12 12 0 0 1 9 27l8-8a12 12 0 0 1 17 0" stroke-width="7" transform="rotate(90 32 32)"/>',
+  '<path d="M32 6v49M16 56h32M6 16q13 4 26-4 13 8 26 4M13 18 3 40h20L13 18m38 0L41 40h20L51 18"/><path fill="currentColor" d="M3 40a10 8 0 0 0 20 0m18 0a10 8 0 0 0 20 0"/>',
+  '<path fill="currentColor" stroke="none" d="M1 39 18 10h15L16 39zM12 55 38 10h15L27 55zm20 0 17-29h15L47 55z"/>'
+];
+function artwork(i,title){
+  const lines = Array.from({length:22},(_,j)=>{
+    const y=j*5;
+    return '<path d="M-10 '+y+' Q85 '+(y-30)+' 200 '+(y-135)+' T430 '+y+'"/>';
+  }).join('');
+  return `<div class="art a${i}" aria-hidden="true">
+    <svg class="pattern" viewBox="0 0 400 240" preserveAspectRatio="none">${lines}<g transform="rotate(180 200 120)">${lines}</g></svg>
+    <svg viewBox="0 0 64 64">${marks[i]}</svg>${title}</div>`;
+}
+projects.forEach(([title,category],i)=>{
+  const item=document.createElement('button');
+  item.className=i<3?'card':'row';
+  item.setAttribute('aria-haspopup','dialog');
+  item.innerHTML=(i<3?artwork(i,title):'')+`<strong>${title}</strong><span>${category}</span><b>+</b>`;
+  item.onclick=()=>openProject(projects[i]);
+  $(i<3?'featured':'more').append(item);
 });
-
-// Custom cursor + trail (only on desktop)
-if(window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const cursor = document.getElementById('cursor');
-    const trails = [];
-    for(let i=0;i<8;i++) {
-        let trail = document.createElement('div');
-        trail.classList.add('cursor-trail');
-        document.body.appendChild(trail);
-        trails.push(trail);
-    }
-    let mouseX = 0, mouseY = 0;
-    document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        if(cursor) {
-            cursor.style.left = mouseX + 'px';
-            cursor.style.top = mouseY + 'px';
-        }
-    });
-    function updateTrails() {
-        let x = mouseX, y = mouseY;
-        trails.forEach((trail, idx) => {
-            setTimeout(() => {
-                trail.style.left = x + 'px';
-                trail.style.top = y + 'px';
-                trail.style.opacity = 0.6 - idx*0.07;
-            }, idx * 20);
-        });
-        requestAnimationFrame(updateTrails);
-    }
-    updateTrails();
+const modal=document.querySelector('dialog');
+function openProject([title,category,description,tech,repo,site]){
+  $('name').textContent=title;
+  $('type').textContent=category;
+  $('detail').textContent=description;
+  $('stack').textContent=tech;
+  $('links').replaceChildren();
+  function link(label,url){
+    const a=document.createElement('a');
+    a.textContent=label;
+    a.href=url;
+    a.className='primary';
+    $('links').append(a);
+  }
+  if(repo) link('GitHub repository','https://github.com/rishi-chowdary/'+repo);
+  if(site) link('Visit site',site);
+  modal.showModal();
 }
-
-// Typing effect
-const roles = ["AI Developer", "ML Engineer", "Data Alchemist", "LLM Specialist"];
-let roleIdx = 0, charIdx = 0, isDeleting = false;
-const typingSpan = document.getElementById('typingAnimation');
-function typeEffect() {
-    let current = roles[roleIdx];
-    if(isDeleting) {
-        typingSpan.innerText = current.substring(0, charIdx-1);
-        charIdx--;
-    } else {
-        typingSpan.innerText = current.substring(0, charIdx+1);
-        charIdx++;
-    }
-    if(!isDeleting && charIdx === current.length) isDeleting = true;
-    if(isDeleting && charIdx === 0) {
-        isDeleting = false;
-        roleIdx = (roleIdx+1)%roles.length;
-    }
-    setTimeout(typeEffect, isDeleting ? 60 : 120);
+$('close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal && !modal.matches(':hover')) modal.close()};
+$('show').onclick=()=>{
+  const hidden=$('more').hidden=!$('more').hidden;
+  $('show').setAttribute('aria-expanded',String(!hidden));
+  $('show').innerHTML=hidden?'View all projects <b>+</b>':'Show fewer <b>−</b>';
+};
+function menu(open){
+  $('nav').classList.toggle('open',open);
+  $('menu').setAttribute('aria-expanded',String(open));
 }
-typeEffect();
-
-// Particles Background
-const canvas = document.getElementById('particles-canvas');
-const ctx = canvas.getContext('2d');
-let width = window.innerWidth, height = window.innerHeight;
-let particles = [];
-function resizeCanvas() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = width;
-    canvas.height = height;
+$('menu').onclick=()=>menu(!$('nav').classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+const navLinks=[...$('nav').children];
+function highlight(){
+  const bottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;
+  const active=bottom?null:navLinks.filter(a=>$(a.hash.slice(1)).getBoundingClientRect().top<150).pop();
+  navLinks.forEach(a=>a===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
 }
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-
-class Particle {
-    constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.size = Math.random() * 2 + 0.5;
-        this.speedX = (Math.random() - 0.5) * 0.4;
-        this.speedY = (Math.random() - 0.5) * 0.4;
-        this.color = `rgba(0, ${150+Math.random()*105}, 255, 0.5)`;
-    }
-    update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-        if(this.x < 0) this.x = width;
-        if(this.x > width) this.x = 0;
-        if(this.y < 0) this.y = height;
-        if(this.y > height) this.y = 0;
-    }
-    draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
-        ctx.fillStyle = this.color;
-        ctx.fill();
-    }
-}
-
-for(let i=0;i<150;i++) particles.push(new Particle());
-
-function animateParticles() {
-    ctx.clearRect(0,0,width,height);
-    particles.forEach(p => { p.update(); p.draw(); });
-    requestAnimationFrame(animateParticles);
-}
-animateParticles();
-
-// Scroll animations, skill bars, progress bar
-const skillBars = document.querySelectorAll('.skill-bar-fill');
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if(entry.isIntersecting) {
-            const bar = entry.target;
-            const width = bar.getAttribute('data-width');
-            if(width) bar.style.width = width + '%';
-            observer.unobserve(bar);
-        }
-    });
-}, {threshold:0.3});
-skillBars.forEach(bar => observer.observe(bar));
-
-// Scroll progress and active nav
-window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = (scrollTop / docHeight) * 100;
-    document.getElementById('progressBar').style.width = progress + '%';
-    const backBtn = document.getElementById('backToTop');
-    if(scrollTop > 500) backBtn.style.opacity = '1';
-    else backBtn.style.opacity = '0';
-    
-    const sections = document.querySelectorAll('section');
-    let current = "";
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 120;
-        if(scrollY >= sectionTop) current = section.getAttribute('id');
-    });
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.remove('active');
-        if(link.getAttribute('href') === `#${current}`) link.classList.add('active');
-    });
-});
-
-document.getElementById('backToTop').addEventListener('click', () => {
-    window.scrollTo({top:0, behavior:'smooth'});
-});
-
-// Smooth scroll
-document.querySelectorAll('.nav-link').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href').substring(1);
-        const target = document.getElementById(targetId);
-        if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-});
-
-// Form validation
-const contactForm = document.getElementById('contactForm');
-contactForm.addEventListener('submit', (e) => {
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const msg = document.getElementById('message').value.trim();
-    const statusDiv = document.getElementById('formStatus');
-
-    if(!name || !email || !msg) {
-        e.preventDefault();
-        statusDiv.innerHTML = '<span style="color:#ff5555;">❌ All fields required.</span>';
-        return;
-    }
-    if(!email.includes('@') || !email.includes('.')) {
-        e.preventDefault();
-        statusDiv.innerHTML = '<span style="color:#ff5555;">❌ Valid email needed.</span>';
-        return;
-    }
-
-    // Let browser submit to Google Forms via hidden iframe
-    statusDiv.innerHTML = '<span style="color:#00f0ff;">✨ Sent! Thank you. This may take a second to reach Google Forms.</span>';
-    setTimeout(() => {
-        contactForm.reset();
-        statusDiv.innerHTML = '';
-    }, 3000);
-});
-
-// Light/Dark toggle with fixed styling
-const themeBtn = document.getElementById('themeToggle');
-let isDark = true;
-themeBtn.addEventListener('click', () => {
-    if(isDark) {
-        document.body.classList.add('light');
-        themeBtn.innerHTML = '🌙 Dark';
-    } else {
-        document.body.classList.remove('light');
-        themeBtn.innerHTML = '🌞 Light';
-    }
-    isDark = !isDark;
-});
-
-// Email and Phone click handlers
-const emailLink = document.getElementById('emailLink');
-const phoneLink = document.getElementById('phoneLink');
-
-if(emailLink) {
-    emailLink.addEventListener('click', function(e) {
-        e.preventDefault();
-        window.location.href = 'mailto:rishi2006h@gmail.com';
-    });
-}
-
-if(phoneLink) {
-    phoneLink.addEventListener('click', function(e) {
-        e.preventDefault();
-        window.location.href = 'tel:+918688347356';
-    });
-}
-
-// Social links functionality (Update with your actual profile URLs)
-const githubBtn = document.getElementById('githubLink');
-const linkedinBtn = document.getElementById('linkedinLink');
-const twitterBtn = document.getElementById('twitterLink');
-
-if(githubBtn) {
-    githubBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        window.open('https://github.com/rishi-chowdary', '_blank');
-    });
-}
-
-if(linkedinBtn) {
-    linkedinBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        window.open('https://www.linkedin.com/in/rishi-chowdary2803', '_blank');
-    });
-}
-
-
-// Parallax effect on hero
-window.addEventListener('scroll', () => {
-    const scrolled = window.scrollY;
-    const hero = document.querySelector('.hero');
-    if(hero && window.innerWidth > 768) hero.style.transform = `translateY(${scrolled * 0.15}px)`;
-});
+addEventListener('scroll',highlight,{passive:true});
+highlight();
