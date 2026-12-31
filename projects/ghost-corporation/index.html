@@ -77,7 +77,7 @@
     </div>
     <div class="mobile-drawer-footer">
       <a class="btn btn-primary" href="/resume">View resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-      <a class="btn btn-secondary" href="/assets/resume/Rishi-Chowdary-Resume.pdf" download="Rishi-Chowdary-Resume.pdf">Download resume PDF</a>
+      <a class="btn btn-secondary" href="/assets/resume/Rishi-Chowdary-Resume.pdf?v=20261231" download="Rishi-Chowdary-Resume.pdf">Download resume PDF</a>
       <button id="mobile-menu-close" class="btn btn-secondary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> Close menu</button>
     </div>
   </div>
@@ -85,7 +85,7 @@
   <div id="theme-status" class="sr-only" role="status" aria-live="polite"></div>
 
   <main id="main-content">
-    
+
   <section class="case-hero">
     <div class="container">
       <div class="reading-container">
@@ -120,7 +120,7 @@
         </dl>
       </div>
 
-      
+
     <div class="wide-media case-media-stage">
       <button type="button" class="media-trigger" data-lightbox-src="/assets/projects/ghost-shield-1280.webp" data-lightbox-alt="Ghost Corporation Ghost Shield administrative authentication portal." data-lightbox-caption="Public administrative sign-in portal protecting server moderation and ticket controls." aria-label="Enlarge Ghost Corporation screenshot: Ghost Corporation Ghost Shield administrative authentication portal.">
     <span class="media-frame">
@@ -134,7 +134,7 @@
   </button>
       <p class="case-media-caption">Public administrative sign-in portal protecting server moderation and ticket controls.</p>
     </div>
-      
+
     </div>
   </section>
 
@@ -156,7 +156,7 @@
           <p>I structured the TypeScript npm-workspaces monorepo (<code>apps/bot</code>, <code>apps/api</code>, <code>apps/dashboard</code>, <code>packages/database</code>, <code>packages/shared</code>), built the Express + Socket.IO gateway and built the Next.js administrative dashboard.</p>
         </section>
 
-        
+
         <section class="case-section">
           <h2>Architecture</h2>
           <div class="diagram-panel wide-media">
@@ -226,7 +226,7 @@
           </ul>
         </section>
 
-        
+
         <section class="case-section">
           <h2>Technical decisions</h2>
           <ul>
@@ -241,14 +241,14 @@
           <p>I wired guild mutations through Socket.IO so the browser updates live, and added fallback stream handling with <code>ffmpeg-static</code> PCM piping.</p>
         </section>
 
-        
+
 
         <section class="case-section">
           <h2>Testing</h2>
           <p>Compiled all five TypeScript packages via <code>tsc -b</code> during development and checked the deployed <code>Ghost Shield</code> sign-in flow at ghost-corp.vercel.app.</p>
         </section>
 
-        
+
         <section class="case-section">
           <h2>Known limitations</h2>
           <ul>
@@ -303,6 +303,6 @@
   </dialog>
 
   <script defer src="/js/main.js"></script>
-  
+
 </body>
 </html>

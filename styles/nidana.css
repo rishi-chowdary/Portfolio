@@ -1,0 +1,70 @@
+.nw-sample {
+  margin-top: var(--space-8);
+  scroll-margin-top: 100px;
+}
+.nw-sample h2 { font-size: 1.3rem; letter-spacing: -.025em; }
+.nw-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.nw-heading span, .nw-phase b {
+  font: 500 .78rem/1.55 var(--font-mono);
+  color: var(--text-secondary);
+}
+.nw-sample p, .nw-phase li span {
+  font-size: .93rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+.nw-demo {
+  min-width: 0;
+  margin: 20px 0 0;
+  padding: clamp(14px, 3vw, 26px);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-media);
+}
+.nw-demo legend, .nw-demo input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.nw-demo label {
+  display: inline-block;
+  cursor: pointer;
+  padding: 10px clamp(8px, 2vw, 16px);
+  font-size: clamp(.78rem, 2.5vw, .94rem);
+  font-weight: 550;
+  border-radius: 8px;
+  color: var(--text-secondary);
+}
+.nw-demo label:hover { background: var(--background-secondary); }
+.nw-demo input:focus-visible + label { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.nw-demo input:checked + label { background: var(--button-primary); color: var(--button-primary-text); }
+.nw-phase { margin-top: 24px; }
+.nw-phase h3 { font-size: 1.12rem; letter-spacing: -.02em; }
+.nw-meter { display: flex; gap: 5px; margin: 12px 0; }
+.nw-meter i { flex: 1; height: 5px; background: var(--border); border-radius: 4px; }
+.nw-meter i:nth-child(-n+2) { background: var(--success); }
+.nw-phase ul { list-style: none; padding: 0; margin: 0 0 16px; }
+.nw-phase li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  gap: 12px;
+  line-height: 1.4;
+}
+.nw-phase li span { display: block; }
+.nw-phase b { flex-shrink: 0; }
+.nw-phase .nw-ok { color: var(--success); }
+#nw-member:checked ~ .nw-phase li:not(:first-child),
+#nw-member:checked ~ .nw-phase .nw-all,
+#nw-admin:checked ~ .nw-phase .nw-personal { display: none; }

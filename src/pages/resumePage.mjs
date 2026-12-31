@@ -3,6 +3,7 @@ import { experience } from "../data/experience.mjs";
 import {
   featuredEngineering,
   additionalEngineering,
+  nidanaWorkspace,
   featuredClients,
 } from "../data/projects.mjs";
 import { icons } from "../components/icons.mjs";
@@ -10,10 +11,11 @@ import { escapeHtml, renderLayout } from "../components/layout.mjs";
 
 export function renderResumePage() {
   const resumeProjects = [
+    nidanaWorkspace,
     featuredEngineering[0],
     featuredEngineering[1],
     featuredEngineering[2],
-    additionalEngineering[0],
+    additionalEngineering.find((p) => p.slug === "android-remote-lab"),
     featuredClients[0],
     featuredClients[1],
   ];
@@ -90,7 +92,7 @@ export function renderResumePage() {
               <h3><a class="inline-link" href="${p.route}">${escapeHtml(p.title)}</a></h3>
               <span class="resume-entry-meta">${escapeHtml(p.stack.slice(0, 5).join(", "))}</span>
             </div>
-            <p>${escapeHtml(p.homeSummary)}</p>
+            <p>${escapeHtml(p.resumeSummary || p.homeSummary)}</p>
           </div>`
           )
           .join("\n")}

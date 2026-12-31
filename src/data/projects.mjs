@@ -217,7 +217,54 @@ for chunk in chunks:
   },
 ];
 
+export const nidanaWorkspace = {
+  slug: "nidana-workspace",
+  route: "/projects/nidana-workspace",
+  year: "2026",
+  featured: false,
+  title: "Nidana Workspace",
+  category: "Full-stack collaboration",
+  filterTags: ["full", "backend"],
+  stack: ["React", "TypeScript", "Node.js", "WebRTC", "Vercel Blob", "Nodemailer"],
+  homeSummary:
+    "A private workspace for our four-person project team. We track 18 phases, record test results and keep meeting discussions separate from everyday team chat.",
+  resumeSummary:
+    "Built a workspace for a four-person team to track 18 phases, record test results and run video calls. Verified role-based access, chat isolation and concurrent updates with 21 automated tests.",
+  repoUrl: null,
+  liveUrl: "https://nidana-ai-progress-site.vercel.app/",
+  liveLabel: "Team sign-in",
+  caseStudy: {
+    teamAndTimeline: "Team lead & backend architect",
+    overview:
+      "Our final-year project is Nidana AI, an incident response copilot. I built Nidana Workspace to organise the work behind it. Each phase pairs implementation tasks with checks that tell us whether the work is ready for review.",
+    problem:
+      "When a teammate says an alert parser is done, I still need to know what they tested. Did it handle a duplicate alert? What happened when the timestamp was missing? We needed a place to record those answers alongside the assignment.",
+    role:
+      "I defined what teammates and administrators could see, designed the phase and test workflow, and used AI-assisted development to build and deploy the React interface and Node.js API. I wanted everyone to see the team roster while keeping individual prompts and assignments private.",
+    functionality: [
+      "Members open a phase, follow their implementation prompt and record the result of the matching test. An administrator can review work across all four roles.",
+      "A teammate can start a video call or schedule one with an email invitation. The meeting has its own chat, which closes at the scheduled end.",
+      "Team chat stays available between calls. Members can search the latest 300 messages, reply to a specific update and see unread indicators.",
+    ],
+    technicalDecisions: [
+      "The API checks the session and filters the response for each member before sending it to the browser. Only the administrator can reassign work or change roles.",
+      "The server encrypts the workspace before saving it in private Vercel Blob storage. Each write checks the stored version so an older request cannot silently replace a newer update.",
+    ],
+    challengesAndSolutions: [
+      "Two teammates can send messages at the same time. If the stored version changes, the API reloads the workspace, checks access again and retries the write. A unique ID on each send keeps retries from posting the same message twice.",
+    ],
+    testing:
+      "All 21 automated tests passed. They cover access boundaries, password changes, meeting invitations, message isolation and concurrent writes. A separate browser check exchanged messages between two test accounts on desktop and mobile layouts using a simulated video connection.",
+    limitations: [
+      "Open chats check for updates about every four seconds. This works for a small team, but larger groups would need a different approach to message delivery and storage.",
+    ],
+    learned:
+      "I learned to test what each account receives from the API. A page can look correct while the response still contains another member’s work.",
+  },
+};
+
 export const additionalEngineering = [
+  nidanaWorkspace,
   {
     slug: "android-remote-lab",
     route: "/projects/android-remote-lab",

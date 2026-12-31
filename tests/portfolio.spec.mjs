@@ -10,6 +10,7 @@ const ROUTES = [
   "/projects/kanoonsaathi",
   "/projects/ghost-corporation",
   "/projects/lostlink",
+  "/projects/nidana-workspace",
   "/projects/android-remote-lab",
   "/projects/teamflow",
   "/projects/leaddesk-mini",
@@ -37,8 +38,7 @@ const VIEWPORTS = [
   [1920, 1080],
 ];
 
-const SCRATCH =
-  "/home/rishichowdary/.gemini/antigravity/brain/80b3bd57-4cb8-417a-b642-95ee55a5f343/scratch";
+const SCRATCH = "scratch";
 
 test("all routes load cleanly without errors, broken images, duplicate IDs, or backticks", async ({ page }) => {
   for (const route of ROUTES) {
@@ -144,11 +144,11 @@ test("navigation scroll-spy activates the exact target section on click and scro
 
 test("resume page and downloadable PDF are valid and accessible", async ({ page, request }) => {
   await page.goto("/resume", { waitUntil: "networkidle" });
-  const pdfLink = page.locator('main a[href="/assets/resume/Rishi-Chowdary-Resume.pdf"]');
+  const pdfLink = page.locator('main a[href^="/assets/resume/Rishi-Chowdary-Resume.pdf"]');
   await expect(pdfLink).toBeVisible();
   await expect(pdfLink).toHaveAttribute("download", "Rishi-Chowdary-Resume.pdf");
 
-  const pdfRes = await request.get("/assets/resume/Rishi-Chowdary-Resume.pdf");
+  const pdfRes = await request.get(await pdfLink.getAttribute("href"));
   expect(pdfRes.status()).toBe(200);
   const buf = await pdfRes.body();
   expect(buf.slice(0, 5).toString("utf8")).toBe("%PDF-");
@@ -162,7 +162,7 @@ test("invalid route returns custom 404 page", async ({ page }) => {
 });
 
 test("WCAG 2.2 AA accessibility passes across key pages in light and dark mode", async ({ page }) => {
-  const auditRoutes = ["/", "/projects", "/projects/kanoonsaathi", "/work/sonu-car-accessories", "/resume"];
+  const auditRoutes = ["/", "/projects", "/projects/kanoonsaathi", "/projects/nidana-workspace", "/work/sonu-car-accessories", "/resume"];
   for (const themeMode of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: themeMode });
     for (const route of auditRoutes) {
@@ -218,7 +218,7 @@ test("theme persists, email copies, lightbox restores focus, and mobile drawer w
 
 test("project archive filters sync URL, support back/forward, and handle empty state", async ({ page }) => {
   await page.goto("/projects", { waitUntil: "networkidle" });
-  expect(await page.locator("[data-archive-item]:visible").count()).toBe(17);
+  expect(await page.locator("[data-archive-item]:visible").count()).toBe(18);
 
   await page.click('button[data-filter="clients"]');
   await expect(page).toHaveURL(/filter=clients/);
@@ -226,7 +226,7 @@ test("project archive filters sync URL, support back/forward, and handle empty s
 
   await page.goBack();
   await expect(page).not.toHaveURL(/filter=/);
-  expect(await page.locator("[data-archive-item]:visible").count()).toBe(17);
+  expect(await page.locator("[data-archive-item]:visible").count()).toBe(18);
 
   await page.goForward();
   await expect(page).toHaveURL(/filter=clients/);
@@ -263,7 +263,7 @@ test("core content renders completely without JavaScript", async ({ browser }) =
 
 test("responsive viewports, homepage height budget, and visual screenshots pass", async ({ page }) => {
   test.setTimeout(90000);
-  const checkRoutes = ["/", "/projects", "/projects/kanoonsaathi", "/resume"];
+  const checkRoutes = ["/", "/projects", "/projects/kanoonsaathi", "/projects/nidana-workspace", "/resume"];
   for (const [width, height] of VIEWPORTS) {
     await page.setViewportSize({ width, height });
     for (const route of checkRoutes) {
@@ -342,4 +342,20 @@ test("engineering notes template renders cleanly when populated and stays hidden
   assert.ok(renderNotesSection([sampleNote]).includes("Hybrid Retrieval with BM25 and SBERT"));
   assert.ok(renderNotesIndexPage([sampleNote]).includes("/notes/sample-note"));
   assert.ok(renderNoteDetailPage(sampleNote).includes("Sample engineering paragraph."));
+});
+
+test("Nidana case study and sample permissions are reachable without a login", async ({ page }) => {
+  const route = "/projects/nidana-workspace";
+  for (const path of ["/", "/projects?filter=full", "/projects?filter=backend", "/resume"]) {
+    await page.goto(path);
+    await expect(page.getByRole("link", { name: "Nidana Workspace", exact: true })).toHaveAttribute("href", route);
+  }
+  await page.getByRole("link", { name: "Nidana Workspace", exact: true }).click();
+  await page.getByRole("link", { name: "Explore sample workspace" }).click();
+  const tasks = page.locator("#sample li:visible");
+  await expect(tasks).toHaveCount(1);
+  await page.locator('label[for="nw-admin"]').click();
+  await expect(tasks).toHaveCount(4);
+  await page.locator('label[for="nw-member"]').click();
+  await expect(tasks).toHaveCount(1);
 });

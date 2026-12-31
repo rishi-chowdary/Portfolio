@@ -77,7 +77,7 @@
     </div>
     <div class="mobile-drawer-footer">
       <a class="btn btn-primary" href="/resume">View resume <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
-      <a class="btn btn-secondary" href="/assets/resume/Rishi-Chowdary-Resume.pdf" download="Rishi-Chowdary-Resume.pdf">Download resume PDF</a>
+      <a class="btn btn-secondary" href="/assets/resume/Rishi-Chowdary-Resume.pdf?v=20261231" download="Rishi-Chowdary-Resume.pdf">Download resume PDF</a>
       <button id="mobile-menu-close" class="btn btn-secondary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> Close menu</button>
     </div>
   </div>
@@ -85,7 +85,7 @@
   <div id="theme-status" class="sr-only" role="status" aria-live="polite"></div>
 
   <main id="main-content">
-    
+
   <section class="case-hero">
     <div class="container">
       <div class="reading-container">
@@ -100,7 +100,7 @@
         <p class="case-intro">An offline assistant that helps readers understand legal documents, identify potentially risky clauses and find relevant Indian statutory provisions without uploading their documents.</p>
 
         <div class="action-links" style="margin-top: var(--space-5);">
-          
+
           <a class="btn btn-secondary" href="https://github.com/rishi-chowdary/KanoonSaathi" target="_blank" rel="noopener noreferrer">View source on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
         </div>
 
@@ -120,7 +120,7 @@
         </dl>
       </div>
 
-      
+
     <div class="wide-media case-media-stage">
       <button type="button" class="media-trigger" data-lightbox-src="/assets/projects/kanoonsaathi-clauses-1280.webp" data-lightbox-alt="KanoonSaathi clause analysis showing one_sided_agreement.pdf, Section 3 Uncapped Indemnification flagged High risk, and the Simple English rewrite." data-lightbox-caption="Sample contract analysis (one_sided_agreement.pdf) displaying extracted clauses, risk flags and plain-language simplification." aria-label="Enlarge KanoonSaathi screenshot: KanoonSaathi clause analysis showing one_sided_agreement.pdf, Section 3 Uncapped Indemnification flagged High risk, and the Simple English rewrite.">
     <span class="media-frame">
@@ -134,9 +134,9 @@
   </button>
       <p class="case-media-caption">Sample contract analysis (one_sided_agreement.pdf) displaying extracted clauses, risk flags and plain-language simplification.</p>
     </div>
-      
+
     <div class="wide-media case-gallery-grid">
-      
+
         <figure>
           <button type="button" class="media-trigger" data-lightbox-src="/assets/projects/kanoonsaathi-studio-1280.webp" data-lightbox-alt="KanoonSaathi Simplification Studio with BNS 2023, IPC 1860 and Constitution of India lookup alongside plain-English rewriting." data-lightbox-caption="Simplification Studio with offline Indian BNS, IPC and Constitutional provision lookup." aria-label="Enlarge KanoonSaathi preview: KanoonSaathi Simplification Studio with BNS 2023, IPC 1860 and Constitution of India lookup alongside plain-English rewriting.">
     <span class="media-frame">
@@ -186,7 +186,7 @@
           <p>In a four-member team (with Pooja Kumari, Piyush Saxena and Arvind Bansal), I designed the Flask application architecture, the 10-table MySQL schema and the core NLP pipeline—from PDF extraction and offset-tracked clause segmentation to hybrid retrieval and document Q&amp;A.</p>
         </section>
 
-        
+
         <section class="case-section">
           <h2>Architecture</h2>
           <div class="diagram-panel wide-media">
@@ -243,7 +243,7 @@
           </ul>
         </section>
 
-        
+
         <section class="case-section">
           <h2>Technical decisions</h2>
           <ul>
@@ -259,7 +259,7 @@
           <p>I combined dense SBERT cosine similarity with sparse BM25 scores through Reciprocal Rank Fusion (<code>rrf_k = 60</code>), then passed top chunks to an extractive SQuAD 2.0 span model that refuses unanswerable questions instead of guessing.</p>
         </section>
 
-        
+
         <section class="case-section">
           <h2>Implementation detail</h2>
           <div class="code-panel">
@@ -284,7 +284,7 @@ for chunk in chunks:
           <p>Covered the application with 114 pytest checks and ran an offline benchmark against annotated gold sample contracts (<code>100%</code> clause recall, <code>100%</code> character-offset quote match, <code>9/10</code> answerable Q&amp;A accuracy, <code>5/5</code> unanswerable refusals and <code>0.65s</code> average local CPU pipeline latency), alongside Ruff and Black formatting checks.</p>
         </section>
 
-        
+
         <section class="case-section">
           <h2>Known limitations</h2>
           <ul>
@@ -341,6 +341,6 @@ for chunk in chunks:
   </dialog>
 
   <script defer src="/js/main.js"></script>
-  
+
 </body>
 </html>

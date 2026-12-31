@@ -10,7 +10,7 @@ export const site = {
   relocation: "Open to relocation across India.",
   graduation: "June\u00A02027",
   cgpa: "8.7/10",
-  resumePdfPath: "/assets/resume/Rishi-Chowdary-Resume.pdf",
+  resumePdfPath: "/assets/resume/Rishi-Chowdary-Resume.pdf?v=20261231",
   seo: {
     homeTitle: "Rishi Chowdary | Full-Stack Software Engineer",
     homeDescription:

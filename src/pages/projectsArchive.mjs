@@ -73,7 +73,7 @@ export function renderProjectsArchivePage() {
             <div class="editorial-row-actions">
               <a class="text-link" href="${p.route}">Case study ${icons.arrowRight}</a>
               ${p.repoUrl ? `<a class="text-link" href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub ${icons.arrowUpRight}</a>` : ""}
-              ${p.liveUrl ? `<a class="text-link" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">Live demo ${icons.arrowUpRight}</a>` : ""}
+              ${p.liveUrl ? `<a class="text-link" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.liveLabel || "Live demo")} ${icons.arrowUpRight}</a>` : ""}
             </div>
           </article>`
           )

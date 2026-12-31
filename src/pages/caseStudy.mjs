@@ -1,3 +1,4 @@
+import { renderNidanaPreview } from "../components/nidanaPreview.mjs";
 import { site } from "../data/site.mjs";
 import { allCaseStudies } from "../data/projects.mjs";
 import { icons } from "../components/icons.mjs";
@@ -10,6 +11,7 @@ export function renderCaseStudyPage(project, index) {
   const isClient = Boolean(project.clientType);
   const category = project.category || project.industry;
   const cs = project.caseStudy;
+  const hasPreview = project.slug === "nidana-workspace";
   const archSvg = renderCaseStudyArchitectureSvg(project.slug);
 
   const schema = {
@@ -101,7 +103,7 @@ export function renderCaseStudyPage(project, index) {
         <p class="case-intro">${renderRichText(project.homeSummary)}</p>
 
         <div class="action-links" style="margin-top: var(--space-5);">
-          ${project.liveUrl ? `<a class="btn btn-primary" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">${isClient ? "Visit website" : "Live deployment"} ${icons.arrowUpRight}</a>` : ""}
+          ${hasPreview ? '<a href="#sample" class="btn btn-primary">Explore sample workspace</a> ' : ""}${project.liveUrl ? `<a class="btn ${hasPreview ? "btn-secondary" : "btn-primary"}" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.liveLabel || (isClient ? "Visit website" : "Live deployment"))} ${icons.arrowUpRight}</a>` : ""}
           ${project.repoUrl ? `<a class="btn btn-secondary" href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">View source on GitHub ${icons.arrowUpRight}</a>` : ""}
         </div>
 
@@ -121,7 +123,7 @@ export function renderCaseStudyPage(project, index) {
         </dl>
       </div>
 
-      ${project.mobileMedia ? clientDevicePair : heroMedia}
+      ${hasPreview ? renderNidanaPreview() : project.mobileMedia ? clientDevicePair : heroMedia}
       ${galleryBlock}
     </div>
   </section>
@@ -234,7 +236,7 @@ export function renderCaseStudyPage(project, index) {
     description: project.homeSummary,
     canonicalPath: project.route,
     activeNav: isClient ? "clients" : "projects",
-    extraStyles: ["/styles/case-study.min.css"],
+    extraStyles: ["/styles/case-study.min.css", ...(hasPreview ? ["/styles/nidana.css"] : [])],
     structuredData: schema,
     ogType: "article",
     bodyContent,

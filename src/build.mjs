@@ -15,7 +15,7 @@ const ROOT = process.cwd();
 function writePage(relativePath, html) {
   const fullPath = path.join(ROOT, relativePath);
   fs.mkdirSync(path.dirname(fullPath), { recursive: true });
-  fs.writeFileSync(fullPath, html.trimEnd() + "\n", "utf8");
+  fs.writeFileSync(fullPath, html.trimEnd().replace(/[ \t]+$/gm, "") + "\n", "utf8");
 }
 
 function minifyCss(css) {

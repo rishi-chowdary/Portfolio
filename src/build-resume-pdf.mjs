@@ -3,7 +3,7 @@ import path from "node:path";
 import { chromium } from "playwright";
 import { site } from "./data/site.mjs";
 import { experience } from "./data/experience.mjs";
-import { featuredEngineering, additionalEngineering, featuredClients } from "./data/projects.mjs";
+import { nidanaWorkspace } from "./data/projects.mjs";
 
 const ROOT = process.cwd();
 const OUT_PDF = path.join(ROOT, "assets/resume/Rishi-Chowdary-Resume.pdf");
@@ -18,6 +18,12 @@ function escapeHtml(str) {
 
 function buildResumeHtml() {
   const projects = [
+    {
+      name: "Nidana Workspace — Team Collaboration Platform",
+      url: site.siteUrl + nidanaWorkspace.route,
+      stack: nidanaWorkspace.stack.slice(0, 5).join(", "),
+      points: [nidanaWorkspace.resumeSummary],
+    },
     {
       name: "KanoonSaathi — Offline Legal Document Assistant",
       stack: "Python, Flask, NLP, BM25, Sentence Embeddings, RAG",
@@ -84,8 +90,8 @@ function buildResumeHtml() {
     body {
       font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
       color: #171717;
-      font-size: 9.4pt;
-      line-height: 1.38;
+      font-size: 10pt;
+      line-height: 1.34;
     }
     header {
       border-bottom: 1.5px solid #171717;
@@ -109,10 +115,12 @@ function buildResumeHtml() {
       color: #333333;
       white-space: nowrap;
     }
+    .role-block { break-inside: avoid; }
+    .role-block a { color: inherit; text-underline-offset: 2px; }
     .contact a { color: #171717; text-decoration: none; }
     section { margin-top: 8px; }
     h2 {
-      font-size: 9.4pt;
+      font-size: 10pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -133,7 +141,7 @@ function buildResumeHtml() {
       white-space: nowrap;
     }
     .sub {
-      font-size: 8.8pt;
+      font-size: 9.3pt;
       color: #333333;
       margin-top: 1px;
     }
@@ -142,14 +150,15 @@ function buildResumeHtml() {
       margin-top: 2px;
     }
     li {
+      text-wrap: pretty;
       margin-bottom: 2px;
     }
     .skills-line {
-      margin-top: 2px;
-      font-size: 8.8pt;
+      margin-top: 1px;
+      font-size: 9.3pt;
     }
     .role-block + .role-block {
-      margin-top: 4px;
+      margin-top: 6px;
     }
   </style>
 </head>
@@ -188,7 +197,7 @@ function buildResumeHtml() {
         (p) => `
       <div class="role-block">
         <div class="row-head">
-          <strong>${escapeHtml(p.name)}</strong>
+          <strong>${p.url ? `<a href="${p.url}">${escapeHtml(p.name)}</a>` : escapeHtml(p.name)}</strong>
           <span class="meta">${escapeHtml(p.stack)}</span>
         </div>
         <ul>${p.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}</ul>
@@ -213,7 +222,7 @@ function buildResumeHtml() {
 async function generatePdf() {
   fs.mkdirSync(path.dirname(OUT_PDF), { recursive: true });
   const browser = await chromium.launch({
-    executablePath: "/usr/bin/google-chrome",
+    executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome",
     headless: true,
     args: ["--no-sandbox"],
   });
